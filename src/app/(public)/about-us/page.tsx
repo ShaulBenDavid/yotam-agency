@@ -29,7 +29,17 @@ const AboutUs = () => {
         </div>
       </section>
       <TeamSection showHeader={false} priorityImages className="bg-white" />
-      <ContactUs />
+      <div className="relative isolate bg-primary-950">
+        <PageBackdrop
+          desktop={HeroImage}
+          mobile={HeroImageMobile}
+          overlay="rgba(8, 14, 32, 0.58)"
+          objectPosition="center 35%"
+        />
+        <div style={{ textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}>
+          <ContactUs onImage />
+        </div>
+      </div>
     </div>
   );
 };
