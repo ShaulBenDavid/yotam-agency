@@ -15,6 +15,15 @@ export const viewport: Viewport = {
   themeColor: theme.primary[950],
 };
 
+// Google Ads loads only on the live site. Vercel Preview/Development builds
+// also run with NODE_ENV=production, so they are excluded explicitly to keep
+// test submissions out of campaign conversions. If VERCEL_ENV is unavailable
+// the tag still loads, exactly as before.
+const isAdsTrackingEnabled =
+  process.env.NODE_ENV === 'production' &&
+  process.env.VERCEL_ENV !== 'preview' &&
+  process.env.VERCEL_ENV !== 'development';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -23,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <script src="https://elfsightcdn.com/platform.js" async></script>
-      {process.env.NODE_ENV === 'production' && (
+      {isAdsTrackingEnabled && (
         <>
           {/* Consent Mode v2 — deny everything until the user opts in via the
               cookie banner (see CookieConsent). Must run before gtag.js loads. */}
