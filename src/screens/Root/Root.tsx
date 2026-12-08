@@ -1,6 +1,6 @@
 import React from 'react';
 import { twMerge } from 'tailwind-merge';
-import ToriiImage from '@/screens/JapanPlaningTrip/jpConsImg.png';
+import ToriiImage from '@/screens/JapanPlaningTrip/jpConsImg.jpg';
 import { CitiesSection } from '@/features/CountryPage/CitiesSection';
 import { type CityLinkType } from '@/sanity/queries/city';
 import type { ImageLinkProps } from '@/components/ImageLink/ImageLink';

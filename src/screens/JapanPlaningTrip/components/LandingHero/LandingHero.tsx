@@ -2,7 +2,7 @@ import React from 'react';
 import { FaCheck, FaStar } from 'react-icons/fa';
 import { ContactForm } from '@/components/ContactForm';
 import { contactLinks } from '@/constants';
-import HeroImage from '../../jpConsImg.png';
+import HeroImage from '../../jpConsImg.jpg';
 
 export const CONTACT_FORM_ID = 'contact-form';
 
