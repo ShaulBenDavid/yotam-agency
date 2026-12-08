@@ -34,16 +34,24 @@ const teamMembers: TeamMember[] = [
 interface TeamSectionProps {
   intro?: string;
   tone?: 'plain' | 'surface';
+  headingAs?: 'h1' | 'h2';
+  className?: string;
 }
 
 export const TeamSection = ({
   intro,
   tone = 'plain',
+  headingAs = 'h2',
+  className,
 }: TeamSectionProps): JSX.Element => (
   <Section
-    className={twMerge(tone === 'surface' && 'border-y border-line bg-white')}
+    className={twMerge(
+      tone === 'surface' && 'border-y border-line bg-white',
+      className
+    )}
   >
     <SectionHeader
+      as={headingAs}
       eyebrow="מי אנחנו"
       title="האנשים שמאחורי הטיול שלכם"
       subtitle={intro}
