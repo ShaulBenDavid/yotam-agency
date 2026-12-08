@@ -17,7 +17,7 @@ export const PageBackdrop = ({
   objectPosition = 'center',
 }: PageBackdropProps): JSX.Element => (
   <div aria-hidden className="absolute inset-0 -z-10">
-    <picture>
+    <picture className="block h-full w-full">
       <source media="(max-width: 767px)" srcSet={mobile.src} />
       <img
         src={desktop.src}
