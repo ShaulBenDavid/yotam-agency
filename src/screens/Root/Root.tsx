@@ -1,16 +1,23 @@
 import React from 'react';
-import JapanImage from '@/assets/images/jpLandImg.jpg';
+import { twMerge } from 'tailwind-merge';
+import ToriiImage from '@/screens/JapanPlaningTrip/jpConsImg.png';
 import { CitiesSection } from '@/features/CountryPage/CitiesSection';
 import { type CityLinkType } from '@/sanity/queries/city';
 import type { ImageLinkProps } from '@/components/ImageLink/ImageLink';
 import { Routes } from '@/routes';
 import { forUrl } from '@/sanity/sanity.utils';
-import { Logo } from '@/components/Logo';
-import { Intro } from '../../features/Intro';
-import { ContactUs } from '../../features/ContactUs';
+import { TrustStrip } from '@/features/TrustStrip';
+import { ReviewsSection } from '@/features/ReviewsSection';
+import { TeamSection } from '@/features/TeamSection';
+import { ItinerarySample } from '@/features/ItinerarySample';
+import {
+  pillBaseClassName,
+  pillVariantClassNames,
+} from '@/styles/buttonVariants';
 import { ShareWithFriends } from '../../features/ShareWithFriends';
-import { WhyUs } from './components/WhyUs';
-import { SocialButtons } from './components/SocialButtons';
+import { HomeHero } from './components/HomeHero';
+import { Services } from './components/Services';
+import { HomeContact } from './components/HomeContact';
 
 interface RootProps {
   cities?: CityLinkType[];
@@ -35,27 +42,31 @@ export const Root = ({ cities }: RootProps): JSX.Element => {
 
   return (
     <div className="flex flex-col">
-      <Intro
-        title={<Logo width={320} className="mx-auto h-auto w-[min(72vw,360px)]" />}
-        image={JapanImage.src}
-        minHeight="420px"
-        maxHeight="640px"
-      />
-
-      {/* <Countries /> */}
+      <HomeHero />
+      <TrustStrip />
+      <ReviewsSection />
+      <Services />
       {!!transformedCitiesLink?.length && (
         <CitiesSection countryName="יפן" cities={transformedCitiesLink} />
       )}
-      <SocialButtons />
-      <ContactUs />
-      <WhyUs />
-
-      <div className="ds-container py-10 empty:hidden tb:py-14">
-        <div
-          className="elfsight-app-0ccda39a-87b9-45d4-8ffc-ca63c7e79275"
-          data-elfsight-app-lazy
-        ></div>
-      </div>
+      <TeamSection
+        tone="surface"
+        intro="יותם ונתנאל מתכננים את המסלולים בעצמם, מתוך היכרות מעמיקה עם יפן. כל טיול נבנה ומלווה על ידינו באופן אישי, מהשיחה הראשונה ועד החזרה הביתה."
+      />
+      <ItinerarySample
+        eyebrow="מה מקבלים"
+        title="ככה נראה הטיול שלכם על הנייר"
+        backgroundImage={ToriiImage.src}
+        action={
+          <a
+            href={`/${Routes.JAPAN_PLANING_TRIP}`}
+            className={twMerge(pillBaseClassName, pillVariantClassNames.onDark)}
+          >
+            לכל הפרטים על תכנון הטיול
+          </a>
+        }
+      />
+      <HomeContact />
       <ShareWithFriends />
     </div>
   );
