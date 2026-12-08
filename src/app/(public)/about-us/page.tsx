@@ -11,6 +11,7 @@ const AboutUs = () => {
     <div className="flex flex-col">
       <TeamSection
         headingAs="h1"
+        priorityImages
         className="border-b border-line bg-white pt-12 tb:pt-16"
         intro="יותם ונתנאל מתכננים את המסלולים בעצמם, מתוך היכרות מעמיקה עם יפן. כל טיול נבנה ומלווה על ידינו באופן אישי, מהשיחה הראשונה ועד החזרה הביתה."
       />

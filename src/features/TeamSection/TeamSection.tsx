@@ -35,6 +35,7 @@ interface TeamSectionProps {
   intro?: string;
   tone?: 'plain' | 'surface';
   headingAs?: 'h1' | 'h2';
+  priorityImages?: boolean;
   className?: string;
 }
 
@@ -42,6 +43,7 @@ export const TeamSection = ({
   intro,
   tone = 'plain',
   headingAs = 'h2',
+  priorityImages = false,
   className,
 }: TeamSectionProps): JSX.Element => (
   <Section
@@ -68,6 +70,7 @@ export const TeamSection = ({
             width={200}
             height={150}
             unoptimized
+            priority={priorityImages}
             className="h-auto w-full shrink-0 rounded-card object-cover sm:w-[200px]"
           />
           <div>

@@ -1,8 +1,4 @@
 import React from 'react';
-import { FcGlobe } from 'react-icons/fc';
-import { FcSportsMode } from 'react-icons/fc';
-import { FcLandscape } from 'react-icons/fc';
-import { FaUmbrellaBeach } from 'react-icons/fa6';
 import { ImageLink } from '@/components/ImageLink';
 import { Section } from '@/components/Section';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -19,15 +15,9 @@ export const Attractions = (): JSX.Element => (
       <SectionHeader
         as="h1"
         title="אטרקציות"
-        subtitle="סיורים, כרטיסים ועוד חוויות בלתי נשכחות! 🎟️🌍"
-        className="mb-6 tb:mb-8"
+        subtitle="סיורים, כרטיסים ועוד חוויות בלתי נשכחות"
+        className="mb-0 tb:mb-0"
       />
-      <span aria-hidden className="flex flex-row gap-6 tb:gap-8">
-        <FcGlobe size={36} />
-        <FcSportsMode size={36} />
-        <FcLandscape size={36} />
-        <FaUmbrellaBeach size={36} className="text-primary-950" />
-      </span>
     </Section>
     <Section tone="tint" width="content">
       <h2 className="mb-6 text-center text-lg font-extrabold tb:mb-8 tb:text-xl">

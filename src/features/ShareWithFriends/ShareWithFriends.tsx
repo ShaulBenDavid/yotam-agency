@@ -11,7 +11,7 @@ export const ShareWithFriends = ({
   <section className="ds-container py-10 tb:py-14">
     <div className="flex flex-col items-center gap-4 border-t border-line pt-10 tb:pt-14">
       <h2 className="text-center text-lg font-extrabold tb:text-xl">
-        אם בא לכם לשתף 😊
+        אם בא לכם לשתף
       </h2>
       <Share url={url} />
     </div>

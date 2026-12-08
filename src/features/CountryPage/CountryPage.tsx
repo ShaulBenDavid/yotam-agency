@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { FaHotel } from 'react-icons/fa';
 import { MdOutlineAttractions } from 'react-icons/md';
-import { FcCloseUpMode } from 'react-icons/fc';
 import { LuBookOpenText } from 'react-icons/lu';
 import { Intro } from '@/features/Intro';
 import { CityLinkType } from '@/sanity/queries/city';
@@ -45,7 +44,6 @@ export const CountryPage = ({
       <Intro title={name} image={image} minHeight="260px" maxHeight="460px" />
       <Section width="prose" className="pb-0 tb:pb-0">
         <p className="ds-body text-[17px]">{description}</p>
-        <FcCloseUpMode size={44} aria-hidden className="mx-auto mt-8" />
       </Section>
       {!!transformedCitiesLink?.length && (
         <CitiesSection countryName={name} cities={transformedCitiesLink} />
