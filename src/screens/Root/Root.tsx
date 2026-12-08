@@ -49,10 +49,7 @@ export const Root = ({ cities }: RootProps): JSX.Element => {
       {!!transformedCitiesLink?.length && (
         <CitiesSection countryName="יפן" cities={transformedCitiesLink} />
       )}
-      <TeamSection
-        tone="surface"
-        intro="יותם ונתנאל מתכננים את המסלולים בעצמם, מתוך היכרות מעמיקה עם יפן. כל טיול נבנה ומלווה על ידינו באופן אישי, מהשיחה הראשונה ועד החזרה הביתה."
-      />
+      <TeamSection tone="surface" />
       <ItinerarySample
         eyebrow="מה מקבלים"
         title="ככה נראה הטיול שלכם על הנייר"
