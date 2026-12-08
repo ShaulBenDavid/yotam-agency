@@ -21,6 +21,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { Contact } from '@/components/Contact';
+import { stripDecorativeEmojis } from '@/utils';
 
 interface HotelModalProps {
   ref: RefObject<HTMLDialogElement | null>;
@@ -97,7 +98,7 @@ export const HotelModal = ({
               className="w-full text-left text-lg font-extrabold capitalize leading-snug tb:text-xl"
               style={{ direction: 'ltr' }}
             >
-              {title}
+              {stripDecorativeEmojis(title)}
             </h3>
             <div
               className="flex flex-row items-center gap-2"
@@ -111,7 +112,9 @@ export const HotelModal = ({
               </span>
               <Rating rate={starRating as number} />
             </div>
-            <p className="ds-body text-[15px]">{description}</p>
+            <p className="ds-body text-[15px]">
+              {stripDecorativeEmojis(description)}
+            </p>
             <a
               href={mapLink}
               target="_blank"

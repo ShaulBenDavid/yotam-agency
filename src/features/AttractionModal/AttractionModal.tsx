@@ -7,6 +7,7 @@ import { ModalCloseButton } from '@/components/ModalCloseButton';
 import { Attraction } from '@/sanity/types';
 import { forUrl } from '@/sanity/sanity.utils';
 import { Contact } from '@/components/Contact';
+import { stripDecorativeEmojis } from '@/utils';
 
 export const ARIA_ATTRACTION_INFO_MODAL = 'attraction-info-modal';
 
@@ -41,10 +42,10 @@ export const AttractionModal = ({
           <ModalCloseButton onClose={onClose} />
           <div className="flex flex-col gap-3 p-5 tb:p-7">
             <h3 className="w-full text-lg font-extrabold capitalize leading-snug tb:text-xl">
-              {title}
+              {stripDecorativeEmojis(title)}
             </h3>
             <p className="ds-body whitespace-pre-line text-[15px]">
-              {description}
+              {stripDecorativeEmojis(description)}
             </p>
             {price && (
               <span aria-label="price" className="text-[15px] text-ink-soft">

@@ -12,6 +12,7 @@ import { CitiesSection } from './CitiesSection';
 import { ShareWithFriends } from '../ShareWithFriends';
 import { Section } from '@/components/Section';
 import { SectionHeader } from '@/components/SectionHeader';
+import { stripDecorativeEmojis } from '@/utils';
 
 const infoTileClassName =
   'group flex min-h-24 flex-col items-center justify-center gap-3 rounded-card bg-tint px-4 py-6 text-center text-[17px] font-bold text-primary-950 transition hover:-translate-y-0.5 hover:bg-primary-950 hover:text-white tb:min-h-32';
@@ -43,7 +44,9 @@ export const CountryPage = ({
     <div className="flex flex-col" tabIndex={-1} id={slug}>
       <Intro title={name} image={image} minHeight="260px" maxHeight="460px" />
       <Section width="prose" className="pb-0 tb:pb-0">
-        <p className="ds-body text-[17px]">{description}</p>
+        <p className="ds-body text-[17px]">
+          {stripDecorativeEmojis(description)}
+        </p>
       </Section>
       {!!transformedCitiesLink?.length && (
         <CitiesSection countryName={name} cities={transformedCitiesLink} />

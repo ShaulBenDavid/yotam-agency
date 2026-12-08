@@ -19,6 +19,7 @@ import {
   AttractionModal,
   useAttractionModal,
 } from '@/features/AttractionModal';
+import { stripDecorativeEmojis } from '@/utils';
 
 interface CityProps {
   cityName: string;
@@ -58,7 +59,9 @@ export const City = ({
         maxHeight="360px"
       />
       <Section width="prose" className="pb-0 tb:pb-0">
-        <p className="ds-body text-[17px]">{description}</p>
+        <p className="ds-body text-[17px]">
+          {stripDecorativeEmojis(description)}
+        </p>
       </Section>
       {!!hotels.length && (
         <CarouselSection

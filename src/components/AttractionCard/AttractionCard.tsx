@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { isRtl } from '@/utils';
+import { isRtl, stripDecorativeEmojis } from '@/utils';
 import { Button, ButtonVariants } from '../Button';
 import { ARIA_ATTRACTION_INFO_MODAL } from '@/features/AttractionModal/AttractionModal';
 
@@ -41,10 +41,10 @@ export const AttractionCard = ({
           textAlign: isRtl(name) ? 'right' : 'left',
         }}
       >
-        {name}
+        {stripDecorativeEmojis(name)}
       </h3>
       <p className="line-clamp-3 text-right text-[13px] leading-relaxed text-ink-muted">
-        {description}
+        {stripDecorativeEmojis(description)}
       </p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-3">
         {price && (
