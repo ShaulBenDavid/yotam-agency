@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { reportConversion } from '@/utils';
 import {
@@ -11,14 +11,44 @@ import {
 const fieldClassName =
   'w-full min-h-12 rounded-card border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-ink-muted transition focus:border-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-950/15';
 
-export const ContactForm = (): JSX.Element => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    tel: '',
-    message: '',
-    purpose: '',
-  });
+const labelClassName = 'mb-1.5 block text-sm font-semibold text-ink-soft';
+
+export const travelWhenOptions = [
+  'עד 3 חודשים',
+  '3–6 חודשים',
+  'יותר מחצי שנה',
+  'עוד לא יודעים',
+];
+
+export const tripLengthOptions = [
+  'עד 10 ימים',
+  '10–14 ימים',
+  '15–21 ימים',
+  'יותר מ־3 שבועות',
+];
+
+const emptyForm = {
+  name: '',
+  email: '',
+  tel: '',
+  travelWhen: '',
+  tripLength: '',
+  message: '',
+};
+
+interface ContactFormProps {
+  title?: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export const ContactForm = ({
+  title = 'השארת פרטים',
+  subtitle,
+  className,
+}: ContactFormProps): JSX.Element => {
+  const fieldId = useId();
+  const [formData, setFormData] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState<{
     success: boolean;
@@ -52,7 +82,7 @@ export const ContactForm = (): JSX.Element => {
       });
 
       if (data.success) {
-        setFormData({ name: '', email: '', message: '', purpose: '', tel: '' });
+        setFormData(emptyForm);
         // Fire unconditionally — Consent Mode v2 handles the denied case by
         // sending cookieless pings, so gating this call drops most conversions.
         reportConversion(
@@ -70,72 +100,131 @@ export const ContactForm = (): JSX.Element => {
     setLoading(false);
   };
 
+  const id = (name: string): string => `${fieldId}-${name}`;
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="ds-card mx-auto w-full max-w-md space-y-3 p-5 shadow-lift tb:p-8"
+      className={twMerge(
+        'ds-card mx-auto w-full max-w-md space-y-3.5 p-5 text-ink shadow-lift tb:p-8',
+        className
+      )}
     >
-      <h2 className="mb-2 text-xl font-extrabold text-ink tb:text-2xl">
-        השארת פרטים
-      </h2>
+      <div className="mb-1">
+        <h2 className="text-xl font-extrabold text-ink tb:text-2xl">{title}</h2>
+        {subtitle && (
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            {subtitle}
+          </p>
+        )}
+      </div>
 
-      <input
-        type="text"
-        name="name"
-        aria-label="השם שלך"
-        placeholder="השם שלך"
-        value={formData.name}
-        onChange={handleChange}
-        required
-        className={fieldClassName}
-      />
+      <div>
+        <label htmlFor={id('name')} className={labelClassName}>
+          שם מלא
+        </label>
+        <input
+          id={id('name')}
+          type="text"
+          name="name"
+          autoComplete="name"
+          value={formData.name}
+          onChange={handleChange}
+          required
+          className={fieldClassName}
+        />
+      </div>
 
-      <input
-        type="email"
-        name="email"
-        aria-label="אימייל"
-        placeholder="example@example.com"
-        value={formData.email}
-        onChange={handleChange}
-        required
-        className={fieldClassName}
-      />
-      <input
-        type="tel"
-        name="tel"
-        aria-label="מספר טלפון"
-        placeholder="מספר טלפון"
-        value={formData.tel}
-        onChange={handleChange}
-        required
-        className={fieldClassName}
-      />
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={id('tel')} className={labelClassName}>
+            טלפון
+          </label>
+          <input
+            id={id('tel')}
+            type="tel"
+            name="tel"
+            autoComplete="tel"
+            dir="ltr"
+            value={formData.tel}
+            onChange={handleChange}
+            required
+            className={twMerge(fieldClassName, 'text-right')}
+          />
+        </div>
+        <div>
+          <label htmlFor={id('email')} className={labelClassName}>
+            אימייל
+          </label>
+          <input
+            id={id('email')}
+            type="email"
+            name="email"
+            autoComplete="email"
+            dir="ltr"
+            placeholder="example@example.com"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            className={twMerge(fieldClassName, 'text-right')}
+          />
+        </div>
+      </div>
 
-      <select
-        name="purpose"
-        aria-label="מטרה"
-        value={formData.purpose}
-        onChange={handleChange}
-        required
-        className={fieldClassName}
-      >
-        <option value="">מטרה</option>
-        <option value="מלונות">מלונות</option>
-        <option value="אטרקציות">אטרקציות</option>
-        <option value="תכנון מסלול ליפן">תכנון מסלול ליפן</option>
-        <option value="אחר....">אחר....</option>
-      </select>
+      <div className="grid grid-cols-2 gap-3.5">
+        <div>
+          <label htmlFor={id('travelWhen')} className={labelClassName}>
+            מתי טסים?
+          </label>
+          <select
+            id={id('travelWhen')}
+            name="travelWhen"
+            value={formData.travelWhen}
+            onChange={handleChange}
+            className={fieldClassName}
+          >
+            <option value="">בחרו</option>
+            {travelWhenOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={id('tripLength')} className={labelClassName}>
+            כמה ימים?
+          </label>
+          <select
+            id={id('tripLength')}
+            name="tripLength"
+            value={formData.tripLength}
+            onChange={handleChange}
+            className={fieldClassName}
+          >
+            <option value="">בחרו</option>
+            {tripLengthOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
-      <textarea
-        name="message"
-        aria-label="פרטים נוספים"
-        placeholder="פרטים נוספים"
-        value={formData.message}
-        onChange={handleChange}
-        required
-        className={twMerge(fieldClassName, 'min-h-28 resize-y')}
-        rows={4}
-      />
+      <div>
+        <label htmlFor={id('message')} className={labelClassName}>
+          משהו שחשוב לכם לספר? (לא חובה)
+        </label>
+        <textarea
+          id={id('message')}
+          name="message"
+          value={formData.message}
+          onChange={handleChange}
+          className={twMerge(fieldClassName, 'min-h-24 resize-y')}
+          rows={3}
+        />
+      </div>
 
       <button
         type="submit"
@@ -143,15 +232,16 @@ export const ContactForm = (): JSX.Element => {
         className={twMerge(
           pillBaseClassName,
           pillVariantClassNames.primary,
-          'mt-2 w-full disabled:cursor-wait disabled:opacity-60'
+          'mt-1 min-h-12 w-full text-base disabled:cursor-wait disabled:opacity-60'
         )}
       >
-        {loading ? 'טוען...' : 'שלח'}
+        {loading ? 'שולח...' : 'שליחת פנייה'}
       </button>
 
       {response && (
         <p
-          className={`mt-2 text-center text-sm ${response.success ? 'text-emerald-700' : 'text-red-700'}`}
+          role="status"
+          className={`text-center text-sm ${response.success ? 'text-emerald-700' : 'text-red-700'}`}
         >
           {response.message}
         </p>

@@ -4,9 +4,18 @@ import { contactData } from '@/constants';
 
 export async function POST(req: Request) {
   try {
-    const { name, email, message, purpose, tel } = await req.json();
+    const {
+      name,
+      email,
+      tel,
+      message = '',
+      purpose = 'תכנון טיול ליפן',
+      travelWhen = '',
+      tripLength = '',
+    } = await req.json();
 
-    if (!name || !email || !message || !purpose || !tel) {
+    // Message, trip timing and trip length are optional in the form.
+    if (!name || !email || !tel) {
       return NextResponse.json(
         { success: false, error: 'All fields are required.' },
         { status: 400 }
@@ -27,7 +36,7 @@ export async function POST(req: Request) {
       from: `${name} <${email}>`,
       to: contactData.email, // Replace with your email
       subject: `Flysan Contact-us: ${purpose} - ${Date.now()}`,
-      text: `שם: ${name}\nאימייל: ${email} \n טלפון: ${tel} \nמטרה: ${purpose}\nהודעה: ${message} `,
+      text: `שם: ${name}\nאימייל: ${email} \n טלפון: ${tel} \nמטרה: ${purpose}\nמתי טסים: ${travelWhen || 'לא צוין'}\nכמה ימים: ${tripLength || 'לא צוין'}\nהודעה: ${message || '—'} `,
     };
 
     await transporter.sendMail(mailOptions);
