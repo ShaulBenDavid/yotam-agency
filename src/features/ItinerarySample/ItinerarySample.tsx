@@ -91,7 +91,7 @@ export const ItinerarySample = ({
             src={ItineraryImg}
             alt="עמוד לדוגמה מתוך מסמך טיול של FlySan, עם פרטים מטושטשים"
             unoptimized
-            className="h-[460px] w-full object-cover object-top tb:h-[560px]"
+            className="block h-auto w-full"
           />
         </div>
         <figcaption className="mt-3 text-[13px] text-white/70">
