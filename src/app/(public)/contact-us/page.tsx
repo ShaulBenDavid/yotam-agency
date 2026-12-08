@@ -15,12 +15,16 @@ const ContactUS = (): JSX.Element => (
       <PageBackdrop
         desktop={BackgroundImage}
         mobile={BackgroundImageMobile}
-        overlay="rgba(10, 12, 22, 0.55)"
-        objectPosition="center 35%"
+        overlay="rgba(10, 12, 22, 0.5)"
+        objectPosition="25% 40%"
       />
       <div className="ds-container flex flex-col items-center py-14 tb:py-20">
-        <p className="ds-eyebrow text-[#F6D3CC]">יצירת קשר</p>
-        <h1 className="ds-h1 text-center text-white">ליצירת קשר</h1>
+        <h1
+          className="ds-h1 text-center text-white"
+          style={{ textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+        >
+          ליצירת קשר
+        </h1>
         <p className="mt-3 max-w-[560px] text-center text-base text-white/85 tb:text-lg">
           ספרו לנו בקצרה על הטיול שאתם מדמיינים, ונחזור אליכם לשיחת היכרות ללא
           התחייבות.

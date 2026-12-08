@@ -12,16 +12,20 @@ export const metadata: Metadata = aboutUsMetadata;
 const AboutUs = () => {
   return (
     <div className="flex flex-col">
-      <section className="relative isolate flex min-h-[360px] w-full items-end bg-primary-950 tb:min-h-[460px]">
+      <section className="relative isolate flex min-h-[380px] w-full items-center justify-center bg-primary-950 tb:min-h-[520px]">
         <PageBackdrop
           desktop={HeroImage}
           mobile={HeroImageMobile}
-          overlay="linear-gradient(180deg, rgba(8,14,32,0.15) 0%, rgba(8,14,32,0.35) 45%, rgba(8,14,32,0.7) 100%)"
-          objectPosition="center 40%"
+          overlay="radial-gradient(ellipse at center, rgba(8,14,32,0.5) 0%, rgba(8,14,32,0.3) 60%, rgba(8,14,32,0.2) 100%)"
+          objectPosition="center 35%"
         />
-        <div className="ds-container pb-10 pt-24 tb:pb-14">
-          <p className="ds-eyebrow text-[#F6D3CC]">מי אנחנו</p>
-          <h1 className="ds-h1 text-white">האנשים שמאחורי הטיול שלכם</h1>
+        <div className="ds-container py-16 text-center">
+          <h1
+            className="ds-h1 text-white"
+            style={{ textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+          >
+            האנשים שמאחורי הטיול שלכם
+          </h1>
         </div>
       </section>
       <TeamSection showHeader={false} priorityImages className="bg-white" />
