@@ -36,6 +36,7 @@ interface TeamSectionProps {
   tone?: 'plain' | 'surface';
   headingAs?: 'h1' | 'h2';
   priorityImages?: boolean;
+  showHeader?: boolean;
   className?: string;
 }
 
@@ -44,6 +45,7 @@ export const TeamSection = ({
   tone = 'plain',
   headingAs = 'h2',
   priorityImages = false,
+  showHeader = true,
   className,
 }: TeamSectionProps): JSX.Element => (
   <Section
@@ -52,13 +54,15 @@ export const TeamSection = ({
       className
     )}
   >
-    <SectionHeader
-      align="start"
-      as={headingAs}
-      eyebrow="מי אנחנו"
-      title="האנשים שמאחורי הטיול שלכם"
-      subtitle={intro}
-    />
+    {showHeader && (
+      <SectionHeader
+        align="start"
+        as={headingAs}
+        eyebrow="מי אנחנו"
+        title="האנשים שמאחורי הטיול שלכם"
+        subtitle={intro}
+      />
+    )}
     <ul className="grid grid-cols-1 gap-8 min-[860px]:grid-cols-2">
       {teamMembers.map(({ name, role, text, image, imageAlt }) => (
         <li
