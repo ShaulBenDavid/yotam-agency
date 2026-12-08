@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ConsentModal, {
   getCookieConsentValue,
-  resetCookieConsentValue,
 } from 'react-cookie-consent';
 import { Button, ButtonVariants } from '@/components/Button';
 
@@ -42,8 +41,8 @@ const ConsentButton = ({
       variant={isDecline ? ButtonVariants.SECONDARY : ButtonVariants.PRIMARY}
       className={
         isDecline
-          ? 'text-sm font-medium sm:w-auto sm:min-w-[124px]'
-          : 'sm:flex-1'
+          ? 'min-h-10 w-auto px-4 text-[13px] font-medium'
+          : 'min-h-10 w-auto px-5 text-[13px]'
       }
     >
       {children}
@@ -57,9 +56,9 @@ export const CookieConsent = (): JSX.Element | null => {
 
   useEffect(() => {
     setIsMounted(true);
-    if (getCookieConsentValue() === 'false') {
-      resetCookieConsentValue();
-    } else if (getCookieConsentValue() === 'true') {
+    // A declined choice is kept (180 days) like an accepted one, so the
+    // banner no longer reappears on every page for visitors who declined.
+    if (getCookieConsentValue() === 'true') {
       updateConsent('granted');
     }
   }, []);
@@ -72,16 +71,14 @@ export const CookieConsent = (): JSX.Element | null => {
     <ConsentModal
       disableStyles
       enableDeclineButton
-      overlay
       expires={180}
       buttonText="אישור הכול"
       declineButtonText="דחיית הכול"
       ariaAcceptLabel="אישור כל העוגיות"
       ariaDeclineLabel="דחיית עוגיות שאינן חיוניות"
-      overlayClasses="fixed inset-0 z-[999] bg-primary-950/40 backdrop-blur-[2px]"
-      containerClasses="fixed inset-x-0 bottom-0 z-[1000] mx-auto flex max-w-[520px] flex-col gap-1 rounded-t-xl border border-line bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-sheet motion-safe:animate-[enterInSideTabs_0.25s_ease-out] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:max-w-[400px] sm:rounded-card sm:pb-5 sm:shadow-lift"
-      contentClasses="flex items-start gap-2.5 text-sm leading-6 text-ink-soft"
-      buttonWrapperClasses="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center"
+      containerClasses="fixed inset-x-0 bottom-0 z-[1000] flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-sheet motion-safe:animate-[enterInSideTabs_0.25s_ease-out] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:max-w-[420px] sm:rounded-card sm:border sm:pb-3 sm:shadow-lift"
+      contentClasses="flex-1 basis-56 text-[13px] leading-5 text-ink-soft"
+      buttonWrapperClasses="flex items-center gap-2"
       onAccept={() => {
         updateConsent('granted');
         router.refresh();
@@ -89,11 +86,8 @@ export const CookieConsent = (): JSX.Element | null => {
       onDecline={() => updateConsent('denied')}
       ButtonComponent={ConsentButton}
     >
-      <span className="shrink-0 text-xl leading-6" aria-hidden>
-        🍪
-      </span>
       <p>
-        האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה ולמדוד ביצועי פרסום.{' '}
+        האתר משתמש בעוגיות לשיפור הגלישה ולמדידת פרסום.{' '}
         <Link
           href="/privacy-policy"
           className="font-semibold text-primary-950 underline underline-offset-2 hover:text-accent-strong"
