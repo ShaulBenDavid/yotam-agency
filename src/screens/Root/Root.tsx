@@ -21,7 +21,15 @@ export const Root = ({ cities }: RootProps): JSX.Element => {
     ({ slug: cSlug, mainImage, country, title }): ImageLinkProps => ({
       title: title,
       href: `/${Routes.COUNTRY}/${country}/${cSlug.current}/`,
-      image: forUrl(mainImage).url(),
+      // Request a card-sized image from the Sanity CDN instead of the full
+      // original (up to ~6 MB each). Same CDN, no Vercel image optimization.
+      image: forUrl(mainImage)
+        .width(800)
+        .height(600)
+        .fit('crop')
+        .auto('format')
+        .quality(75)
+        .url(),
     })
   );
 
