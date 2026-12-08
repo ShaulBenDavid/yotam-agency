@@ -5,12 +5,20 @@ import { Section } from '@/components/Section';
 
 interface ContactUsProps {
   title?: string;
+  /** Transparent background, for placing the block over a page photo. */
+  onImage?: boolean;
 }
 
 export const ContactUs = ({
   title = 'לפרטים נוספים צרו קשר',
+  onImage = false,
 }: ContactUsProps): JSX.Element => (
-  <Section tone="navy" width="prose" innerClassName="text-center">
+  <Section
+    tone={onImage ? 'plain' : 'navy'}
+    width="prose"
+    className={onImage ? 'pt-4 text-white tb:pt-6' : undefined}
+    innerClassName="text-center"
+  >
     <h2 className="ds-h2 mb-3">{title}</h2>
     <p className="text-base text-white/85 tb:text-lg">
       התייעצות, שאלה או סגירת חופשה? אל תהססו להתקשר
