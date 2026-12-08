@@ -23,10 +23,10 @@ const steps = [
 
 export const HowItWorks = (): JSX.Element => (
   <Section className="border-y border-line bg-white">
-    <SectionHeader eyebrow="התהליך" title="איך זה עובד" />
-    <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 tb:gap-5">
+    <SectionHeader align="start" eyebrow="התהליך" title="איך זה עובד" />
+    <ol className="grid grid-cols-1 gap-4 tb:gap-5 min-[860px]:grid-cols-4">
       {steps.map(({ title, text }, index) => (
-        <li key={title} className="ds-card bg-page p-6">
+        <li key={title} className="ds-card rounded-2xl bg-page p-6 tb:p-7">
           <span
             aria-hidden
             className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-950 font-extrabold text-white"

@@ -22,12 +22,13 @@ const services = [
 export const Services = (): JSX.Element => (
   <Section className="border-y border-line bg-white">
     <SectionHeader
+      align="start"
       eyebrow="מה אנחנו עושים"
       title="כל מה שצריך לטיול ביפן, במקום אחד"
     />
-    <ol className="grid grid-cols-1 gap-5 md:grid-cols-3 tb:gap-6">
+    <ol className="grid grid-cols-1 gap-5 tb:gap-6 min-[860px]:grid-cols-3">
       {services.map(({ title, text }, index) => (
-        <li key={title} className="ds-card bg-page p-6 tb:p-8">
+        <li key={title} className="ds-card rounded-2xl bg-page p-6 tb:p-8">
           <span aria-hidden className="text-sm font-bold text-accent">
             {String(index + 1).padStart(2, '0')}
           </span>
@@ -36,7 +37,7 @@ export const Services = (): JSX.Element => (
         </li>
       ))}
     </ol>
-    <div className="mt-8 flex justify-center">
+    <div className="mt-8 flex justify-start">
       <ButtonLink href={`/${Routes.JAPAN_PLANING_TRIP}`}>
         איך התהליך עובד
       </ButtonLink>

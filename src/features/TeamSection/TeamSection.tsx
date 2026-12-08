@@ -53,16 +53,17 @@ export const TeamSection = ({
     )}
   >
     <SectionHeader
+      align="start"
       as={headingAs}
       eyebrow="מי אנחנו"
       title="האנשים שמאחורי הטיול שלכם"
       subtitle={intro}
     />
-    <ul className="grid grid-cols-1 gap-6 tb:grid-cols-2 tb:gap-8">
+    <ul className="grid grid-cols-1 gap-8 min-[860px]:grid-cols-2">
       {teamMembers.map(({ name, role, text, image, imageAlt }) => (
         <li
           key={name}
-          className="ds-card flex h-full flex-col gap-5 p-5 tb:p-6 md:flex-row md:items-center"
+          className="flex h-full flex-col gap-5 sm:flex-row sm:items-center sm:gap-6"
         >
           <Image
             src={image}
@@ -71,16 +72,14 @@ export const TeamSection = ({
             height={150}
             unoptimized
             priority={priorityImages}
-            className="aspect-[4/3] w-full shrink-0 rounded-card object-cover md:w-[200px]"
+            className="aspect-[4/3] w-full shrink-0 rounded-[14px] object-cover sm:h-[150px] sm:w-[200px]"
           />
           <div>
-            <h3 className="text-xl font-extrabold text-ink">{name}</h3>
+            <h3 className="text-[22px] font-extrabold text-ink">{name}</h3>
             <p className="text-[15px] font-semibold text-accent-strong">
               {role}
             </p>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-              {text}
-            </p>
+            <p className="mt-3 leading-relaxed text-ink-soft">{text}</p>
           </div>
         </li>
       ))}

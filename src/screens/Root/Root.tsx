@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import { twMerge } from 'tailwind-merge';
 import ToriiImage from '@/screens/JapanPlaningTrip/jpConsImg.jpg';
@@ -47,10 +48,25 @@ export const Root = ({ cities }: RootProps): JSX.Element => {
       <ReviewsSection />
       <Services />
       {!!transformedCitiesLink?.length && (
-        <CitiesSection countryName="יפן" cities={transformedCitiesLink} />
+        <CitiesSection
+          countryName="יפן"
+          cities={transformedCitiesLink}
+          eyebrow="השראה"
+          title="לאן אפשר לטייל ביפן"
+          align="start"
+          action={
+            <Link
+              href={`/${Routes.COUNTRY}/japan`}
+              className="font-bold text-primary-950 hover:text-accent"
+            >
+              לכל היעדים ←
+            </Link>
+          }
+        />
       )}
       <TeamSection tone="surface" />
       <ItinerarySample
+        variant="list"
         eyebrow="מה מקבלים"
         title="ככה נראה הטיול שלכם על הנייר"
         backgroundImage={ToriiImage.src}

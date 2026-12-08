@@ -35,17 +35,18 @@ const options = [
 ];
 
 export const WorkOptions = (): JSX.Element => (
-  <Section className="border-y border-line bg-white" width="content">
+  <Section className="border-y border-line bg-white">
     <SectionHeader
+      align="start"
       eyebrow="שתי דרכים לעבוד איתנו"
       title="בחרו את רמת הליווי שמתאימה לכם"
     />
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 tb:gap-6">
+    <div className="grid grid-cols-1 gap-5 tb:gap-6 min-[860px]:grid-cols-2">
       {options.map(({ title, text, points, cta, featured }) => (
         <div
           key={title}
           className={twMerge(
-            'ds-card flex flex-col bg-page p-6 tb:p-8',
+            'ds-card flex flex-col rounded-2xl bg-page p-6 tb:p-8',
             featured && 'border-2 border-primary-950'
           )}
         >

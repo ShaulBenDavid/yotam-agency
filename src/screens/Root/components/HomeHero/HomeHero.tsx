@@ -21,7 +21,7 @@ export const HomeHero = (): JSX.Element => (
       className="absolute inset-0 -z-10"
       style={{ backgroundColor: 'rgba(8, 14, 32, 0.5)' }}
     />
-    <div className="ds-container flex justify-start py-14 md:justify-end tb:py-16">
+    <div className="ds-container flex justify-start py-14 tb:py-16 min-[860px]:justify-end">
       <div className="max-w-[620px]">
         <p className="text-sm font-semibold tracking-wide text-[#F6D3CC] tb:text-[15px]">
           FlySan · מתכננים חכם, מטיילים רגוע

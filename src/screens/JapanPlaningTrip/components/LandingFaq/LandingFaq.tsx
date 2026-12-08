@@ -25,14 +25,13 @@ const faqItems = [
   },
   {
     question: 'האם אתם מזמינים גם טיסות?',
-    answer:
-      'כן. אנחנו מזמינים גם טיסות, כך שאפשר לסגור את כל הטיול במקום אחד.',
+    answer: 'כן. אנחנו מזמינים גם טיסות, כך שאפשר לסגור את כל הטיול במקום אחד.',
   },
 ];
 
 export const LandingFaq = (): JSX.Element => (
   <Section width="prose">
-    <SectionHeader eyebrow="שאלות נפוצות" title="לפני שמתחילים" />
+    <SectionHeader align="start" eyebrow="שאלות נפוצות" title="לפני שמתחילים" />
     <div className="flex flex-col">
       {faqItems.map(({ question, answer }) => (
         <details

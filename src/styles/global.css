@@ -60,7 +60,7 @@
     @apply text-[clamp(28px,4vw,44px)] font-extrabold leading-tight;
   }
   .ds-h2 {
-    @apply text-[clamp(22px,2.8vw,32px)] font-extrabold leading-tight;
+    @apply text-[clamp(26px,2.8vw,36px)] font-extrabold leading-tight;
   }
   .ds-h3 {
     @apply text-lg font-bold leading-snug tb:text-xl;

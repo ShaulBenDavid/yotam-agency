@@ -11,7 +11,7 @@ export const HomeContact = (): JSX.Element => (
     className="ds-section w-full scroll-mt-24 bg-tint"
     aria-labelledby="home-contact-title"
   >
-    <div className="ds-container-content grid grid-cols-1 items-start gap-10 md:grid-cols-2 tb:gap-16">
+    <div className="ds-container grid grid-cols-1 items-start gap-10 tb:gap-16 min-[860px]:grid-cols-2">
       <div>
         <p className="ds-eyebrow">יצירת קשר</p>
         <h2 id="home-contact-title" className="ds-h2">
@@ -30,7 +30,7 @@ export const HomeContact = (): JSX.Element => (
           </div>
         </div>
       </div>
-      <ContactForm className="max-w-none" />
+      <ContactForm className="max-w-none rounded-2xl" />
     </div>
   </section>
 );
