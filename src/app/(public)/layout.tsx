@@ -3,6 +3,7 @@ import Script from 'next/script';
 import '@fontsource-variable/noto-sans-hebrew';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { MobileContactBar } from '@/components/MobileContactBar';
 import { AppProviders } from '@/providers';
 import { defaultMetadata } from '@/metadata';
 import { OrganizationJsonLd } from '@/components/JsonLd';
@@ -72,6 +73,7 @@ export default function RootLayout({
             <Header />
             <main className="flex w-full flex-grow flex-col">{children}</main>
             <Footer />
+            <MobileContactBar />
           </div>
         </AppProviders>
       </body>

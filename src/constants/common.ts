@@ -7,10 +7,16 @@ export const contactData = {
 
 const phoneDigits = contactData.phone.replace(/[+-]/g, '');
 
-export const displayPhone = `+${contactData.phone.replace('+', '')}`;
+// Local Israeli format is more familiar to visitors than +972.
+export const displayPhone = '055-507-5024';
+
+export const whatsappPrefilledMessage =
+  'היי, אני מתכנן/ת טיול ליפן ואשמח לשמוע על תכנון בהתאמה אישית';
 
 export const contactLinks = {
   tel: `tel:+${phoneDigits}`,
-  whatsapp: `https://wa.me/${phoneDigits}`,
+  whatsapp: `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+    whatsappPrefilledMessage
+  )}`,
   mail: `mailto:${contactData.email}`,
 };
