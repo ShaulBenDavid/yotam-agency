@@ -32,13 +32,13 @@ export const DestinationHero = ({
   breadcrumbs,
   children,
 }: DestinationHeroProps): JSX.Element => (
-  <section className="relative isolate flex min-h-[440px] w-full items-end bg-primary-950 tb:min-h-[560px]">
+  <section className="relative isolate flex min-h-[460px] w-full items-center justify-center bg-primary-950 tb:min-h-[580px]">
     {image ? (
       <PageBackdrop
         desktop={image.desktop}
         mobile={image.mobile}
         objectPosition={image.position}
-        overlay="linear-gradient(180deg, rgba(8,14,32,0.35) 0%, rgba(8,14,32,0.25) 45%, rgba(8,14,32,0.72) 100%)"
+        overlay="radial-gradient(ellipse at center, rgba(8,14,32,0.55) 0%, rgba(8,14,32,0.38) 55%, rgba(8,14,32,0.25) 100%), linear-gradient(180deg, rgba(8,14,32,0.25) 0%, rgba(8,14,32,0) 30%, rgba(8,14,32,0.35) 100%)"
       />
     ) : (
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -51,16 +51,16 @@ export const DestinationHero = ({
             className="h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary-950/35 via-primary-950/30 to-primary-950/80" />
+        <div className="absolute inset-0 bg-primary-950/50" />
       </div>
     )}
     <div
-      className="ds-container pb-12 pt-24 text-white tb:pb-16"
+      className="ds-container flex flex-col items-center py-16 text-center text-white tb:py-20"
       style={textShadow}
     >
       {!!breadcrumbs?.length && (
         <nav aria-label="פירורי לחם" className="mb-4 text-sm text-white/85">
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-wrap items-center justify-center gap-2">
             {breadcrumbs.map((crumb, index) => (
               <li key={crumb.name} className="flex items-center gap-2">
                 {index > 0 && <span aria-hidden>/</span>}
@@ -90,11 +90,15 @@ export const DestinationHero = ({
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-4 max-w-[620px] text-base leading-relaxed text-white/90 tb:text-lg">
+        <p className="mx-auto mt-4 max-w-[620px] text-base leading-relaxed text-white/90 tb:text-lg">
           {subtitle}
         </p>
       )}
-      {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
+      {children && (
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          {children}
+        </div>
+      )}
     </div>
   </section>
 );
