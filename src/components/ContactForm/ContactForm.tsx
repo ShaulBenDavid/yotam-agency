@@ -27,12 +27,18 @@ export const tripLengthOptions = [
   'יותר מ־3 שבועות',
 ];
 
+export const passengersOptions = [
+  ...Array.from({ length: 10 }, (_, i) => String(i + 1)),
+  '11 ומעלה',
+];
+
 const emptyForm = {
   name: '',
   email: '',
   tel: '',
   travelWhen: '',
   tripLength: '',
+  passengers: '',
   message: '',
 };
 
@@ -210,6 +216,29 @@ export const ContactForm = ({
             ))}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label htmlFor={id('passengers')} className={labelClassName}>
+          מספר נוסעים
+        </label>
+        <select
+          id={id('passengers')}
+          name="passengers"
+          value={formData.passengers}
+          onChange={handleChange}
+          required
+          className={fieldClassName}
+        >
+          <option value="" disabled>
+            בחרו
+          </option>
+          {passengersOptions.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>
