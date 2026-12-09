@@ -4,9 +4,8 @@ import { twMerge } from 'tailwind-merge';
 import ToriiImage from '@/screens/JapanPlaningTrip/jpConsImg.jpg';
 import { CitiesSection } from '@/features/CountryPage/CitiesSection';
 import { type CityLinkType } from '@/sanity/queries/city';
-import type { ImageLinkProps } from '@/components/ImageLink/ImageLink';
+import { toDestinationCards } from '@/features/DestinationGrid';
 import { Routes } from '@/routes';
-import { forUrl } from '@/sanity/sanity.utils';
 import { TrustStrip } from '@/features/TrustStrip';
 import { ReviewsSection } from '@/features/ReviewsSection';
 import { TeamSection } from '@/features/TeamSection';
@@ -25,21 +24,7 @@ interface RootProps {
 }
 
 export const Root = ({ cities }: RootProps): JSX.Element => {
-  const transformedCitiesLink = cities?.map(
-    ({ slug: cSlug, mainImage, country, title }): ImageLinkProps => ({
-      title: title,
-      href: `/${Routes.COUNTRY}/${country}/${cSlug.current}/`,
-      // Request a card-sized image from the Sanity CDN instead of the full
-      // original (up to ~6 MB each). Same CDN, no Vercel image optimization.
-      image: forUrl(mainImage)
-        .width(800)
-        .height(600)
-        .fit('crop')
-        .auto('format')
-        .quality(75)
-        .url(),
-    })
-  );
+  const transformedCitiesLink = toDestinationCards(cities);
 
   return (
     <div className="flex flex-col">

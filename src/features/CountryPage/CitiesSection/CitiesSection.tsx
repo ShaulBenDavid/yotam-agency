@@ -1,12 +1,14 @@
 import React, { type ReactNode } from 'react';
-import { ImageLink } from '@/components/ImageLink';
-import { ImageLinkProps } from '@/components/ImageLink/ImageLink';
+import {
+  DestinationGrid,
+  type DestinationCardData,
+} from '@/features/DestinationGrid';
 import { Section } from '@/components/Section';
 import { SectionHeader } from '@/components/SectionHeader';
 
 interface CitiesSectionProps {
   countryName: string;
-  cities: ImageLinkProps[];
+  cities: DestinationCardData[];
   title?: string;
   eyebrow?: string;
   align?: 'center' | 'start';
@@ -31,10 +33,6 @@ export const CitiesSection = ({
       />
       {action}
     </div>
-    <div className="grid grid-cols-2 gap-3 tb:grid-cols-3 tb:gap-5 max-tb:[&>*:last-child:nth-child(odd)]:col-span-2">
-      {cities.map(({ title: cityTitle, href, image }) => (
-        <ImageLink title={cityTitle} href={href} image={image} key={href} />
-      ))}
-    </div>
+    <DestinationGrid destinations={cities} />
   </Section>
 );
