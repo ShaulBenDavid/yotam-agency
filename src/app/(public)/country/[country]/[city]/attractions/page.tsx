@@ -12,6 +12,10 @@ import { absoluteUrl } from '@/metadata';
 import { CitySlugType, getAllCities, getCity } from '@/sanity/queries/city';
 import { CityAttractions } from '@/screens/CityAttractions';
 
+// Re-render at most hourly so the noindex flag follows the CMS: once a city
+// gets attractions, its page becomes indexable without a redeploy.
+export const revalidate = 3600;
+
 const images = {
   [Routes.JAPAN]: JapanBImage,
   [Routes.THAILAND]: ThailandBImage,
@@ -40,7 +44,11 @@ export async function generateMetadata({
     notFound();
   }
 
-  const cityData = await getCity(city);
+  const [cityData, attractions] = await Promise.all([
+    getCity(city),
+    getAttractions(city),
+  ]);
+  const hasAttractions = attractions.length > 0;
   const cityTitle = cityData?.title ?? city;
   const { title } = CountriesJSON[country];
   const pageTitle = `אטרקציות ב${cityTitle}`;
@@ -50,6 +58,8 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description,
+    // Empty attractions pages stay reachable but out of search results.
+    ...(hasAttractions ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: url,
     },

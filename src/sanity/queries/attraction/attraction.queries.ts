@@ -19,3 +19,8 @@ export const getAttractionsByCountryQuery = groq`
     ...
   }
   }`;
+
+// Slugs of cities that have at least one attraction (may repeat).
+export const citySlugsWithAttractionsQuery = groq`
+  *[_type == 'attraction' && defined(city)].city->slug.current
+`;

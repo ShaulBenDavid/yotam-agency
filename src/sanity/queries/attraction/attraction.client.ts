@@ -8,6 +8,7 @@ import {
   getFiveAttractionsQuery,
   getAttractionsQuery,
   getAttractionsByCountryQuery,
+  citySlugsWithAttractionsQuery,
 } from './attraction.queries';
 
 export const getFiveAttractions = async (
@@ -40,3 +41,11 @@ export const getAttractionsByCountry = async (
     })),
     ...getDraftAttractionsByCountry(countrySlug),
   ];
+
+/** Slugs of cities that currently have attractions in Sanity. */
+export const getCitySlugsWithAttractions = async (): Promise<Set<string>> => {
+  const slugs: (string | null)[] = await client.fetch(
+    citySlugsWithAttractionsQuery
+  );
+  return new Set(slugs.filter((slug): slug is string => !!slug));
+};

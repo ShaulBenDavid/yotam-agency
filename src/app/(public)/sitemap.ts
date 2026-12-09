@@ -3,6 +3,11 @@ import { WEBSITE_URL } from '@/constants';
 import { Routes } from '@/routes';
 import { getAllCities } from '@/sanity/queries/city';
 import { getAllPostsSlug } from '@/sanity/queries/post/post.client';
+import { getCitySlugsWithAttractions } from '@/sanity/queries/attraction';
+
+// Rebuilt at most hourly, so CMS changes (e.g. a city's first attraction)
+// reach the sitemap without a redeploy.
+export const revalidate = 3600;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -45,8 +50,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (city) => city.country === Routes.JAPAN
   );
 
+  // A city's attractions page is listed only while it has attractions;
+  // empty ones are also marked noindex on the page itself.
+  const citiesWithAttractions = await getCitySlugsWithAttractions();
+
   const cityEntries: SitemapEntry[] = japanCities.flatMap((city) => {
     const base = `/country/${Routes.JAPAN}/${city.slug.current}`;
+    const hasAttractions = citiesWithAttractions.has(city.slug.current);
     return [
       {
         url: toUrl(base),
@@ -54,12 +64,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'weekly' as const,
         priority: 0.8,
       },
-      {
-        url: toUrl(`${base}/attractions`),
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      },
+      ...(hasAttractions
+        ? [
+            {
+              url: toUrl(`${base}/attractions`),
+              lastModified: now,
+              changeFrequency: 'weekly' as const,
+              priority: 0.7,
+            },
+          ]
+        : []),
     ];
   });
 
