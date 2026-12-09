@@ -1,5 +1,6 @@
 import React from 'react';
 import { absoluteUrl, ogImages } from '@/metadata';
+import { countrySeo } from '@/constants/destinationSeo';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CountryPage } from '@/features/CountryPage';
@@ -44,13 +45,16 @@ export async function generateMetadata({
   }
 
   const { title } = CountriesJSON[country];
-  const pageTitle = `חופשה ב${title}`;
+  const seo = countrySeo[country];
+  const pageTitle = seo?.title ?? `חופשה ב${title}`;
   const description =
+    seo?.description ??
     'FlySan עוזרת לכם לתכנן טיול בלתי נשכח ליפן – מהערים הגדולות ועד הכפרים המסורתיים, עם אטרקציות וטיפים מקומיים למסלול מושלם.';
   const url = absoluteUrl(`/country/${country}`);
 
   return {
-    title: pageTitle,
+    // A custom SEO title already carries the brand, so skip the template.
+    title: seo ? { absolute: pageTitle } : pageTitle,
     description,
     alternates: {
       canonical: url,
