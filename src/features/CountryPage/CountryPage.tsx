@@ -109,9 +109,9 @@ export const CountryPage = ({
             </span>
             <span className="flex flex-1 flex-col">
               <span className="text-lg font-extrabold text-ink">
-                מדריכים ובלוג
+                מדריכים ל{name}
               </span>
-              <span className="ds-muted">מידע וטיפים לתכנון הטיול</span>
+              <span className="ds-muted">מידע מקצועי לתכנון הטיול</span>
             </span>
             <FaArrowLeft
               aria-hidden

@@ -1,75 +1,96 @@
 import React from 'react';
-import { absoluteUrl, ogImages, truncateDescription } from '@/metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SriLankaBImage from '@/assets/images/sriLankaB.jpg';
-import ThailandBImage from '@/assets/images/thailandB.jpg';
-import JapanBImage from '@/assets/images/japanB.jpg';
+import { absoluteUrl, ogImages, truncateDescription } from '@/metadata';
 import CountriesJSON from '@/constants/content/countries.json';
-import { getAllPostsSlug, getPost } from '@/sanity/queries/post/post.client';
+import { getAllPostsSlug } from '@/sanity/queries/post/post.client';
 import { Post } from '@/sanity/types';
 import { Routes } from '@/routes';
-import { PostPageResponse } from '@/sanity/queries/post';
-import { countries } from '@/routes/routes.types';
-import { PostPage } from '@/screens/PostPage';
-import { ArticleJsonLd } from '@/components/JsonLd';
-import { forUrl } from '@/sanity/sanity.utils';
+import {
+  ArticleJsonLd,
+  BreadcrumbJsonLd,
+  FaqJsonLd,
+} from '@/components/JsonLd';
+import {
+  getDraftGuideParams,
+  getGuide,
+  getGuides,
+  GuideArticle,
+  pickRelated,
+  type Guide,
+} from '@/features/Guides';
 
-const images = {
-  [Routes.SRI_LANKA]: SriLankaBImage,
-  [Routes.JAPAN]: JapanBImage,
-  [Routes.THAILAND]: ThailandBImage,
-};
-
-type BlogPageProps = {
+type GuidePageProps = {
   params: Promise<{
     country: Routes.SRI_LANKA | Routes.THAILAND | Routes.JAPAN;
     slug: string;
   }>;
 };
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const slugs: Post[] = await getAllPostsSlug();
-  const slugRoutes = slugs.map((post) => ({
-    slug: post.slug.current,
-    country: post.country,
-  }));
+  const posts: Post[] = await getAllPostsSlug();
+  const published = posts
+    .filter((post) => post.slug?.current)
+    .map((post) => ({ slug: post.slug.current, country: post.country }));
 
-  return slugRoutes;
+  return [...published, ...getDraftGuideParams()];
 }
+
+const imageUrl = (guide: Guide): string | undefined => {
+  if (!guide.image) return undefined;
+  return typeof guide.image.src === 'string'
+    ? guide.image.src
+    : absoluteUrl(guide.image.src.src);
+};
+
+const findGuide = async (
+  country: string,
+  slug: string
+): Promise<Guide | undefined> => {
+  const guide = await getGuide(slug);
+  return guide && guide.country === country ? guide : undefined;
+};
 
 export async function generateMetadata({
   params,
-}: BlogPageProps): Promise<Metadata> {
+}: GuidePageProps): Promise<Metadata> {
   const { country, slug } = await params;
-  const { title, description: rawDescription }: PostPageResponse =
-    await getPost(slug);
-  const description = truncateDescription(rawDescription);
+  const guide = await findGuide(country, slug);
+  if (!guide) {
+    notFound();
+  }
+
+  const title = guide.seoTitle || guide.title;
+  const description = truncateDescription(
+    guide.seoDescription || guide.description
+  );
   const url = absoluteUrl(`/country/${country}/blog/${slug}`);
+  const image = imageUrl(guide);
+  const images = image ? [{ url: image, alt: guide.image?.alt }] : ogImages;
 
   return {
-    title,
+    title: guide.seoTitle ? { absolute: guide.seoTitle } : title,
     description,
     alternates: {
       canonical: url,
     },
-    authors: {
-      name: 'Flysan',
-      url,
-    },
+    // Unapproved drafts exist on preview deployments only; never index them.
+    ...(guide.isDraft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
-      images: ogImages,
+      images,
       title,
       description,
       url,
       siteName: 'FlySan',
       type: 'article',
       locale: 'he_IL',
+      publishedTime: guide.publishedAt,
+      modifiedTime: guide.updatedAt,
     },
     twitter: {
-      images: ogImages,
+      images,
       title,
       description,
       card: 'summary_large_image',
@@ -77,31 +98,48 @@ export async function generateMetadata({
   };
 }
 
-const BlogPage = async ({ params }: BlogPageProps): Promise<JSX.Element> => {
+const GuidePage = async ({ params }: GuidePageProps): Promise<JSX.Element> => {
   const { country, slug } = await params;
-  if (!countries.includes(country) && !images[country]) {
+  if (!CountriesJSON[country]) {
     notFound();
   }
-  const { title } = CountriesJSON[country];
-  const post: PostPageResponse = await getPost(slug);
 
-  if (!post) {
+  const guide = await findGuide(country, slug);
+  if (!guide) {
     notFound();
   }
+
+  const { title: countryName } = CountriesJSON[country];
+  const related = pickRelated(guide, await getGuides(country));
+  const url = absoluteUrl(`/country/${country}/blog/${slug}`);
 
   return (
     <>
       <ArticleJsonLd
-        headline={post.title}
-        description={truncateDescription(post.description)}
-        imageUrl={post.mainImage ? forUrl(post.mainImage).url() : undefined}
-        datePublished={post._createdAt}
-        dateModified={post._updatedAt}
-        url={absoluteUrl(`/country/${country}/blog/${slug}`)}
+        headline={guide.title}
+        description={truncateDescription(
+          guide.seoDescription || guide.description
+        )}
+        imageUrl={imageUrl(guide)}
+        datePublished={guide.publishedAt}
+        dateModified={guide.updatedAt}
+        url={url}
       />
-      <PostPage postData={post} countryName={title} countrySlug={country} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'בית', url: absoluteUrl('/') },
+          { name: countryName, url: absoluteUrl(`/country/${country}`) },
+          {
+            name: `מדריכים ל${countryName}`,
+            url: absoluteUrl(`/country/${country}/blog`),
+          },
+          { name: guide.title, url },
+        ]}
+      />
+      {!!guide.faq.length && <FaqJsonLd items={guide.faq} />}
+      <GuideArticle guide={guide} related={related} countryName={countryName} />
     </>
   );
 };
 
-export default BlogPage;
+export default GuidePage;

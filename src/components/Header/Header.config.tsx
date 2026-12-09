@@ -39,7 +39,7 @@ export const navigationLinksConfig: NavigationLinkConfigType[] = [
       },
       {
         href: buildRoutePath(Routes.COUNTRY, Routes.JAPAN, Routes.BLOG),
-        title: 'בלוג',
+        title: 'מדריכים ליפן',
         isSideNavOnly: false,
       },
     ],

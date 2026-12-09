@@ -1,21 +1,14 @@
 import React from 'react';
-import { absoluteUrl, ogImages } from '@/metadata';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SriLankaBImage from '@/assets/images/sriLankaB.jpg';
-import ThailandBImage from '@/assets/images/thailandB.jpg';
-import JapanBImage from '@/assets/images/japanB.jpg';
+import { absoluteUrl, ogImages } from '@/metadata';
 import CountriesJSON from '@/constants/content/countries.json';
 import { Routes } from '@/routes';
 import { allCountries } from '@/routes/routes.types';
-import { Blogs } from '@/screens/Blogs';
-import { getPostsByCountry } from '@/sanity/queries/post/post.client';
+import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { getGuides, GuidesIndex } from '@/features/Guides';
 
-const images = {
-  [Routes.SRI_LANKA]: SriLankaBImage,
-  [Routes.JAPAN]: JapanBImage,
-  [Routes.THAILAND]: ThailandBImage,
-};
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return [
@@ -26,7 +19,7 @@ export function generateStaticParams() {
   ];
 }
 
-type CountryBlogsPageProps = {
+type CountryGuidesPageProps = {
   params: Promise<{
     country: Routes.SRI_LANKA | Routes.THAILAND | Routes.JAPAN;
   }>;
@@ -34,26 +27,22 @@ type CountryBlogsPageProps = {
 
 export async function generateMetadata({
   params,
-}: CountryBlogsPageProps): Promise<Metadata> {
+}: CountryGuidesPageProps): Promise<Metadata> {
   const { country } = await params;
   if (!allCountries.includes(country)) {
     notFound();
   }
 
   const { title } = CountriesJSON[country];
-  const pageTitle = `בלוג הטיולים ל${title}`;
-  const description = `מאמרים, טיפים והמלצות לטיול ל${title} – כל מה שכדאי לדעת לפני שנוסעים, מאת צוות FlySan.`;
+  const pageTitle = `מדריכים ל${title}: מידע לתכנון טיול | FLYSAN`;
+  const description = `מדריכים מקצועיים לתכנון טיול ל${title}: מתי לטוס, איפה לישון, איך מתניידים ומה חשוב לדעת מראש, מצוות FLYSAN.`;
   const url = absoluteUrl(`/country/${country}/blog`);
 
   return {
-    title: pageTitle,
+    title: { absolute: pageTitle },
     description,
     alternates: {
       canonical: url,
-    },
-    authors: {
-      name: 'FlySan',
-      url,
     },
     openGraph: {
       images: ogImages,
@@ -73,27 +62,32 @@ export async function generateMetadata({
   };
 }
 
-const CountryBlogsPage = async ({
+const CountryGuidesPage = async ({
   params,
-}: CountryBlogsPageProps): Promise<JSX.Element> => {
+}: CountryGuidesPageProps): Promise<JSX.Element> => {
   const { country } = await params;
-  if (!allCountries.includes(country) && !images[country]) {
+  if (!allCountries.includes(country)) {
     notFound();
   }
 
   const { title } = CountriesJSON[country];
-  const posts = await getPostsByCountry(country);
+  const guides = await getGuides(country);
 
   return (
-    <Blogs
-      countryName={title}
-      activityName="בלוגים"
-      activitySlug={Routes.BLOG}
-      countrySlug={country}
-      image={images[country]?.blurDataURL ?? ''}
-      data={posts}
-    />
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'בית', url: absoluteUrl('/') },
+          { name: title, url: absoluteUrl(`/country/${country}`) },
+          {
+            name: `מדריכים ל${title}`,
+            url: absoluteUrl(`/country/${country}/blog`),
+          },
+        ]}
+      />
+      <GuidesIndex countryName={title} countrySlug={country} guides={guides} />
+    </>
   );
 };
 
-export default CountryBlogsPage;
+export default CountryGuidesPage;
