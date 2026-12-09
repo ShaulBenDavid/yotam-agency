@@ -37,11 +37,6 @@ export const navigationLinksConfig: NavigationLinkConfigType[] = [
         title: 'תכנון טיול ליפן בהתאמה אישית',
         isSideNavOnly: false,
       },
-      {
-        href: buildRoutePath(Routes.COUNTRY, Routes.JAPAN, Routes.BLOG),
-        title: 'מדריכים ליפן',
-        isSideNavOnly: false,
-      },
     ],
   },
   // ! Archive countries for now
