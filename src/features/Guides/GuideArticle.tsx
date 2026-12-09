@@ -112,7 +112,7 @@ export const GuideArticle = ({
         )}
       </header>
 
-      <div className="ds-container grid grid-cols-1 gap-10 pt-8 tb:pt-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-14">
+      <div className="ds-container grid grid-cols-1 gap-10 pt-8 tb:pt-12 md:grid-cols-[260px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[280px_minmax(0,1fr)]">
         <article className="flex min-w-0 max-w-[760px] flex-col gap-6">
           {!!toc.length && (
             <details className="rounded-2xl border border-line bg-surface p-5 md:hidden">
