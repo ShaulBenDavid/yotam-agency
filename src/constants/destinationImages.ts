@@ -22,6 +22,15 @@ import TakayamaHero from '@/assets/images/destinations/takayama-hero.webp';
 import TakayamaHeroMobile from '@/assets/images/destinations/takayama-hero-mobile.webp';
 import ShirakawaGoHero from '@/assets/images/destinations/shirakawa-go-hero.webp';
 import ShirakawaGoHeroMobile from '@/assets/images/destinations/shirakawa-go-hero-mobile.webp';
+import HiroshimaHero from '@/assets/images/destinations/hiroshima-hero.webp';
+import HiroshimaHeroMobile from '@/assets/images/destinations/hiroshima-hero-mobile.webp';
+import HiroshimaCard from '@/assets/images/destinations/hiroshima-card.webp';
+import OkinawaHero from '@/assets/images/destinations/okinawa-hero.webp';
+import OkinawaHeroMobile from '@/assets/images/destinations/okinawa-hero-mobile.webp';
+import OkinawaCard from '@/assets/images/destinations/okinawa-card.webp';
+import KawaguchikoHero from '@/assets/images/destinations/kawaguchiko-hero.webp';
+import KawaguchikoHeroMobile from '@/assets/images/destinations/kawaguchiko-hero-mobile.webp';
+import KawaguchikoCard from '@/assets/images/destinations/kawaguchiko-card.webp';
 
 export interface HeroImage {
   desktop: StaticImageData;
@@ -68,6 +77,19 @@ export const destinationImages: Record<string, DestinationImages> = {
   takayama: { hero: { desktop: TakayamaHero, mobile: TakayamaHeroMobile } },
   'shirakawa-go': {
     hero: { desktop: ShirakawaGoHero, mobile: ShirakawaGoHeroMobile },
+  },
+  // New destinations (need a Sanity city doc with these slugs to appear).
+  hiroshima: {
+    hero: { desktop: HiroshimaHero, mobile: HiroshimaHeroMobile },
+    card: HiroshimaCard,
+  },
+  okinawa: {
+    hero: { desktop: OkinawaHero, mobile: OkinawaHeroMobile },
+    card: OkinawaCard,
+  },
+  kawaguchiko: {
+    hero: { desktop: KawaguchikoHero, mobile: KawaguchikoHeroMobile },
+    card: KawaguchikoCard,
   },
 };
 

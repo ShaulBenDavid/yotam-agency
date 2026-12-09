@@ -12,6 +12,7 @@ import { BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WEBSITE_URL } from '@/constants';
 import { getDestinationImages } from '@/constants/destinationImages';
 import { forUrl } from '@/sanity/sanity.utils';
+import { getDestinationSeo } from '@/constants/destinationSeo';
 
 export async function generateStaticParams() {
   const cities: CitySlugType[] = await getAllCities();
@@ -42,12 +43,14 @@ export async function generateMetadata({
     notFound();
   }
   const { title, description: rawDescription } = cityData;
-  const pageTitle = `חופשה ב${title}`;
-  const description = truncateDescription(rawDescription);
+  const seo = getDestinationSeo(city);
+  const pageTitle = seo?.title ?? `חופשה ב${title}`;
+  const description = seo?.description ?? truncateDescription(rawDescription);
   const url = absoluteUrl(`/country/${country}/${city}`);
 
   return {
-    title: pageTitle,
+    // A custom SEO title already carries the brand, so skip the template.
+    title: seo ? { absolute: pageTitle } : pageTitle,
     description,
     alternates: {
       canonical: url,
