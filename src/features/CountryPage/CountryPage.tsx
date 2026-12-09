@@ -85,7 +85,7 @@ export const CountryPage = ({
       </DestinationHero>
 
       <Section width="prose" className="pb-0 tb:pb-0">
-        <p className="ds-body text-[17px] tb:text-lg">
+        <p className="ds-body whitespace-pre-line text-[17px] tb:text-lg">
           {stripDecorativeEmojis(description)}
         </p>
       </Section>

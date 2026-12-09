@@ -7,7 +7,11 @@ import {
 } from './city.queries';
 import type { CityLinkType, CitySlugType } from './city.types';
 import { City } from '@/sanity/types';
-import { getDraftCity, withDraftCities } from '@/sanity/drafts';
+import {
+  getDraftCity,
+  withDraftCities,
+  withDraftEdits,
+} from '@/sanity/drafts';
 
 export const getAllCities = async (): Promise<CitySlugType[]> => {
   const cities = await client.fetch(allCitiesQuery);
@@ -36,5 +40,5 @@ export const getCity = async (cityName: string): Promise<City> => {
   const city = await client.fetch(getCityQuery, {
     slug: cityName,
   });
-  return city ?? getDraftCity(cityName);
+  return city ? withDraftEdits(city) : getDraftCity(cityName);
 };
