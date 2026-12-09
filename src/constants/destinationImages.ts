@@ -14,8 +14,10 @@ import NikkoHero from '@/assets/images/destinations/nikko-hero.webp';
 import NikkoHeroMobile from '@/assets/images/destinations/nikko-hero-mobile.webp';
 import HakoneHero from '@/assets/images/destinations/hakone-hero.webp';
 import HakoneHeroMobile from '@/assets/images/destinations/hakone-hero-mobile.webp';
+import HakoneCard from '@/assets/images/destinations/hakone-card.webp';
 import KamakuraHero from '@/assets/images/destinations/kamakura-hero.webp';
 import KamakuraHeroMobile from '@/assets/images/destinations/kamakura-hero-mobile.webp';
+import KamakuraCard from '@/assets/images/destinations/kamakura-card.webp';
 import KanazawaHero from '@/assets/images/destinations/kanazawa-hero.webp';
 import KanazawaHeroMobile from '@/assets/images/destinations/kanazawa-hero-mobile.webp';
 import TakayamaHero from '@/assets/images/destinations/takayama-hero.webp';
@@ -41,7 +43,10 @@ export interface HeroImage {
 
 interface DestinationImages {
   hero: HeroImage;
-  /** Replaces the CMS card image on the destinations page only. */
+  /**
+   * Replaces the CMS card image on the destinations page only.
+   * Rule: the card photo must show a different place or angle than the hero.
+   */
   card?: StaticImageData;
 }
 
@@ -71,8 +76,14 @@ export const destinationImages: Record<string, DestinationImages> = {
     card: OsakaCard,
   },
   nikko: { hero: { desktop: NikkoHero, mobile: NikkoHeroMobile } },
-  hakone: { hero: { desktop: HakoneHero, mobile: HakoneHeroMobile } },
-  kamakura: { hero: { desktop: KamakuraHero, mobile: KamakuraHeroMobile } },
+  hakone: {
+    hero: { desktop: HakoneHero, mobile: HakoneHeroMobile },
+    card: HakoneCard,
+  },
+  kamakura: {
+    hero: { desktop: KamakuraHero, mobile: KamakuraHeroMobile },
+    card: KamakuraCard,
+  },
   kanazawa: { hero: { desktop: KanazawaHero, mobile: KanazawaHeroMobile } },
   takayama: { hero: { desktop: TakayamaHero, mobile: TakayamaHeroMobile } },
   'shirakawa-go': {

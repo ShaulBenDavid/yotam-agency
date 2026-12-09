@@ -22,9 +22,11 @@ and compressed to WebP; the site does not load anything from Unsplash.
 | takayama-hero(-mobile).webp | Takayama (festival floats at Nakabashi Bridge) | Vladimir Haltakov | https://unsplash.com/photos/red-and-brown-chinese-temple-IvqqYPe-SM4 |
 | shirakawa-go-hero(-mobile).webp | Shirakawa-go (village from the viewpoint) | Rap Dela Rea | https://unsplash.com/photos/houses-and-rice-paddies-at-the-valley-with-river-aA4oeWs5HrY |
 | hiroshima-hero(-mobile).webp | Hiroshima / Miyajima (Itsukushima torii, Hatsukaichi) | Alessandro Stech | https://unsplash.com/photos/aXHYBxDnIks |
-| hiroshima-card.webp | Hiroshima | Vladimir Haltakov | https://unsplash.com/photos/7Kf3CuUmk1I |
+| hiroshima-card.webp | Hiroshima (Atomic Bomb Dome) | Björn | https://unsplash.com/photos/DO_UCDkM94U |
 | okinawa-hero(-mobile).webp | Okinawa (Kabira Bay, Ishigaki) | Roméo A. | https://unsplash.com/photos/uvNQOFjqjns |
 | okinawa-card.webp | Okinawa (Furuzamami Beach, Zamami) | Roméo A. | https://unsplash.com/photos/3kGrFT8eQRU |
 | kawaguchiko-hero(-mobile).webp | Kawaguchiko (Lake Kawaguchi and Mount Fuji, Fujikawaguchiko) | Joshua Tan | https://unsplash.com/photos/9lSNYBdgRHA |
-| kawaguchiko-card.webp | Kawaguchiko (Mount Fuji from Lake Kawaguchi) | Nopparuj Lamaikul | https://unsplash.com/photos/yFbcMJxAOfs |
+| kawaguchiko-card.webp | Kawaguchiko area (Oshino Hakkai) | Hong Ki Tang | https://unsplash.com/photos/kzT4ZhQorYc |
+| kamakura-card.webp | Kamakura (window at Hase-dera temple) | Andrea Sun | https://unsplash.com/photos/Apozpg8oXUk |
+| hakone-card.webp | Hakone (Owakudani) | Yusheng Deng | https://unsplash.com/photos/5kUgEAITlT4 |
 
