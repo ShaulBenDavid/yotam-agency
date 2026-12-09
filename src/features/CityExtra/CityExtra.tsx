@@ -50,7 +50,7 @@ export const CityExtra = <T extends DataProps>({
         <Fragment key={item._id}>{cardRender(item)}</Fragment>
       ))}
     </Section>
-    <ContactUs title="לפרטים ומלונות נוספים צרו קשר" />
+    <ContactUs />
     <ShareWithFriends
       url={`/${Routes.COUNTRY}/${countrySlug}/${citySlug}/${activitySlug}`}
     />

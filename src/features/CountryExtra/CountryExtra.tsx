@@ -80,7 +80,7 @@ export const CountryExtra = <T extends CountryExtraDataProps>({
         )
       )}
 
-      <ContactUs title="לפרטים ומלונות נוספים צרו קשר" />
+      <ContactUs />
       <ShareWithFriends
         url={`/${Routes.COUNTRY}/${countrySlug}/${activitySlug}`}
       />

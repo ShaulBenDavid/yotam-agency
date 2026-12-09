@@ -31,7 +31,7 @@ export const AttractionModal = ({
           <div className="bg-tint">
             <Image
               src={mainImage && forUrl(mainImage).url()}
-              alt={`hotel - ${title}`}
+              alt={title ?? ''}
               loading="lazy"
               unoptimized
               width={0}

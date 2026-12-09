@@ -14,7 +14,6 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: '/japan-planing-trip', priority: 0.8 },
   { path: `/country/${Routes.JAPAN}`, priority: 0.9 },
   { path: `/country/${Routes.JAPAN}/attractions`, priority: 0.8 },
-  { path: `/country/${Routes.JAPAN}/hotels`, priority: 0.8 },
   { path: `/country/${Routes.JAPAN}/blog`, priority: 0.7 },
   { path: '/privacy-policy', priority: 0.3 },
   { path: '/accessibility', priority: 0.3 },
@@ -54,12 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
-      },
-      {
-        url: toUrl(`${base}/hotels`),
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
       },
       {
         url: toUrl(`${base}/attractions`),

@@ -2,22 +2,16 @@ import React from 'react';
 import { absoluteUrl, ogImages, truncateDescription } from '@/metadata';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import ThailandBImage from '@/assets/images/thailandB.jpg';
-import JapanBImage from '@/assets/images/japanB.jpg';
 import CountriesJSON from '@/constants/content/countries.json';
 import { Routes } from '@/routes';
 import { countries } from '@/routes/routes.types';
 import { CitySlugType, getAllCities, getCity } from '@/sanity/queries/city';
 import { City } from '@/screens/City';
-import { getFiveHotels } from '@/sanity/queries/hotel';
 import { getFiveAttractions } from '@/sanity/queries/attraction';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WEBSITE_URL } from '@/constants';
-
-const images = {
-  [Routes.JAPAN]: JapanBImage,
-  [Routes.THAILAND]: ThailandBImage,
-};
+import { getDestinationImages } from '@/constants/destinationImages';
+import { forUrl } from '@/sanity/sanity.utils';
 
 export async function generateStaticParams() {
   const cities: CitySlugType[] = await getAllCities();
@@ -90,7 +84,6 @@ const CityPage = async ({ params }: CityPageProps): Promise<JSX.Element> => {
   if (!cityData?.title) {
     notFound();
   }
-  const hotels = await getFiveHotels(citySlug);
   const attractions = await getFiveAttractions(citySlug);
   const countryTitle = CountriesJSON[cityData.country].title;
 
@@ -109,11 +102,19 @@ const CityPage = async ({ params }: CityPageProps): Promise<JSX.Element> => {
       <City
         cityName={cityData.title}
         countryName={countryTitle}
-        image={images[cityData.country]?.blurDataURL ?? ''}
+        heroImage={getDestinationImages(citySlug)?.hero}
+        fallbackImage={
+          cityData.mainImage
+            ? forUrl(cityData.mainImage)
+                .width(1920)
+                .auto('format')
+                .quality(70)
+                .url()
+            : undefined
+        }
         description={cityData.description}
         citySlug={citySlug}
         countrySlug={country}
-        hotels={hotels}
         attractions={attractions}
       />
     </>

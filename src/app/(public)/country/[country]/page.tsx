@@ -46,7 +46,7 @@ export async function generateMetadata({
   const { title } = CountriesJSON[country];
   const pageTitle = `חופשה ב${title}`;
   const description =
-    'FlySan עוזרת לכם לתכנן טיול בלתי נשכח ליפן – מהערים הגדולות ועד הכפרים המסורתיים, עם מלונות, אטרקציות וטיפים מקומיים למסלול מושלם.';
+    'FlySan עוזרת לכם לתכנן טיול בלתי נשכח ליפן – מהערים הגדולות ועד הכפרים המסורתיים, עם אטרקציות וטיפים מקומיים למסלול מושלם.';
   const url = absoluteUrl(`/country/${country}`);
 
   return {

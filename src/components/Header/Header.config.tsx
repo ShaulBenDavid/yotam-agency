@@ -28,11 +28,6 @@ export const navigationLinksConfig: NavigationLinkConfigType[] = [
     isSideNavOnly: false,
     subLinks: [
       {
-        href: buildRoutePath(Routes.COUNTRY, Routes.JAPAN, Routes.HOTELS),
-        title: 'מלונות',
-        isSideNavOnly: false,
-      },
-      {
         href: buildRoutePath(Routes.COUNTRY, Routes.JAPAN, Routes.ATTRACTIONS),
         title: 'אטרקציות',
         isSideNavOnly: false,

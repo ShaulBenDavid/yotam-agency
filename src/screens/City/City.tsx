@@ -1,35 +1,34 @@
 'use client';
 
 import React from 'react';
-import { FaHotel } from 'react-icons/fa';
-import { Intro } from '@/features/Intro';
-import { CityLinkType } from '@/sanity/queries/city';
-import { Attraction, Hotel } from '@/sanity/types';
-import { HotelCard } from '@/components/HotelCard';
+import { MdOutlineAttractions } from 'react-icons/md';
+import { Attraction } from '@/sanity/types';
 import { forUrl } from '@/sanity/sanity.utils';
 import { ShareWithFriends } from '../../features/ShareWithFriends';
 import { ContactUs } from '../../features/ContactUs';
 import { CarouselSection } from './components/CarouselSection';
 import { AttractionCard } from '@/components/AttractionCard';
-import { MdOutlineAttractions } from 'react-icons/md';
 import { Routes } from '@/routes';
 import { Section } from '@/components/Section';
-import { HotelModal, useHotelModal } from '@/features/HotelModal';
+import { SectionHeader } from '@/components/SectionHeader';
+import { PageBackdrop } from '@/components/PageBackdrop';
+import { ButtonLink, ButtonLinkVariants } from '@/components/ButtonLink';
+import { DestinationHero } from '@/features/DestinationHero';
 import {
   AttractionModal,
   useAttractionModal,
 } from '@/features/AttractionModal';
+import type { HeroImage } from '@/constants/destinationImages';
 import { stripDecorativeEmojis } from '@/utils';
 
 interface CityProps {
   cityName: string;
   countryName: string;
   description: string;
-  image: string;
+  heroImage?: HeroImage;
+  fallbackImage?: string;
   citySlug: string;
   countrySlug: string;
-  cities?: CityLinkType[];
-  hotels: Hotel[];
   attractions: Attraction[];
 }
 
@@ -37,13 +36,12 @@ export const City = ({
   cityName,
   countryName,
   description,
-  image,
+  heroImage,
+  fallbackImage,
   citySlug,
   countrySlug,
-  hotels,
   attractions,
 }: CityProps): JSX.Element => {
-  const { onShow, onClose, hotelModalRef, hotelModalData } = useHotelModal();
   const {
     onShowAttraction,
     onCloseAttraction,
@@ -51,42 +49,50 @@ export const City = ({
     attractionModalData,
   } = useAttractionModal();
 
+  const countryHref = `/${Routes.COUNTRY}/${countrySlug}`;
+
   return (
     <div className="flex flex-col" id={citySlug} tabIndex={-1}>
-      <Intro
-        title={`${countryName} - ${cityName}`}
-        image={image}
-        maxHeight="360px"
-      />
-      <Section width="prose" className="pb-0 tb:pb-0">
-        <p className="ds-body text-[17px]">
+      <DestinationHero
+        title={cityName}
+        eyebrow={`יעד ב${countryName}`}
+        image={heroImage}
+        fallbackImage={fallbackImage}
+        breadcrumbs={[
+          { name: 'בית', href: '/' },
+          { name: countryName, href: countryHref },
+          { name: cityName },
+        ]}
+      >
+        <ButtonLink
+          href={`/${Routes.JAPAN_PLANING_TRIP}`}
+          variant={ButtonLinkVariants.ON_DARK}
+        >
+          תכנון טיול בהתאמה אישית
+        </ButtonLink>
+        {!!attractions.length && (
+          <ButtonLink
+            href={`#${citySlug}-attractions`}
+            variant={ButtonLinkVariants.ON_DARK_OUTLINE}
+          >
+            אטרקציות ב{cityName}
+          </ButtonLink>
+        )}
+      </DestinationHero>
+
+      <Section width="prose">
+        <SectionHeader
+          title={`על ${cityName}`}
+          align="start"
+          className="mb-5 tb:mb-6"
+        />
+        <p className="ds-body whitespace-pre-line text-[17px] tb:text-lg">
           {stripDecorativeEmojis(description)}
         </p>
       </Section>
-      {!!hotels.length && (
-        <CarouselSection
-          title={`אז איפה ישנים ב${cityName}`}
-          data={hotels}
-          linkText="לכל הבתי מלון"
-          linkHref={`${citySlug}/${Routes.HOTELS}`}
-          icon={<FaHotel size={50} aria-hidden />}
-          subject="מלונות"
-          cardRender={(params) => (
-            <HotelCard
-              name={params.title}
-              image={forUrl(params.mainImage).url()}
-              address={params.address}
-              stars={params.starRating}
-              rate={params.reviewScore}
-              fromPrice={params?.price}
-              mapLink={params.mapLink}
-              onClick={() => onShow(params)}
-            />
-          )}
-        />
-      )}
+
       {!!attractions.length && (
-        <>
+        <div id={`${citySlug}-attractions`}>
           <CarouselSection
             tone="tint"
             subject="אטרקציות"
@@ -104,12 +110,31 @@ export const City = ({
               />
             )}
           />
-        </>
+        </div>
       )}
 
-      <ContactUs />
+      {heroImage ? (
+        <div className="relative isolate bg-primary-950">
+          <PageBackdrop
+            desktop={heroImage.desktop}
+            mobile={heroImage.mobile}
+            objectPosition={heroImage.position}
+            overlay="rgba(8, 14, 32, 0.62)"
+          />
+          <div style={{ textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}>
+            <ContactUs onImage title={`רוצים לשלב את ${cityName} בטיול?`} />
+          </div>
+        </div>
+      ) : (
+        <ContactUs />
+      )}
+
+      <div className="ds-container -mb-4 pt-10 text-center tb:pt-14">
+        <ButtonLink href={countryHref} variant={ButtonLinkVariants.SECONDARY}>
+          לכל היעדים ב{countryName}
+        </ButtonLink>
+      </div>
       <ShareWithFriends url={`/${Routes.COUNTRY}/${countrySlug}/${citySlug}`} />
-      <HotelModal onClose={onClose} ref={hotelModalRef} data={hotelModalData} />
       <AttractionModal
         onClose={onCloseAttraction}
         ref={attractionModalRef}

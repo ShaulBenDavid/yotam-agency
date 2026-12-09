@@ -46,7 +46,7 @@ export const Carousel = <T extends DataProps>({
       <ul
         className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 pt-1 scrollbar-none tb:mx-0 tb:scroll-px-0 tb:gap-5 tb:px-0"
         ref={scrollRef}
-        aria-label="Hotels"
+        aria-label={subject}
       >
         {data.map((item) => (
           <li className={slideClassName} key={item._id}>
