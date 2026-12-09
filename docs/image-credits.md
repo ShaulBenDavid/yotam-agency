@@ -25,7 +25,7 @@ and compressed to WebP; the site does not load anything from Unsplash.
 | hiroshima-card.webp | Hiroshima (Atomic Bomb Dome) | Björn | https://unsplash.com/photos/DO_UCDkM94U |
 | okinawa-hero(-mobile).webp | Okinawa (Kabira Bay, Ishigaki) | Roméo A. | https://unsplash.com/photos/uvNQOFjqjns |
 | okinawa-card.webp | Okinawa (Furuzamami Beach, Zamami) | Roméo A. | https://unsplash.com/photos/3kGrFT8eQRU |
-| kawaguchiko-hero(-mobile).webp | Kawaguchiko (Lake Kawaguchi and Mount Fuji, Fujikawaguchiko) | Joshua Tan | https://unsplash.com/photos/9lSNYBdgRHA |
+| kawaguchiko-hero(-mobile).webp | Kawaguchiko (kochia by Lake Kawaguchi, Mount Fuji behind, Fujikawaguchiko) | PJH | https://unsplash.com/photos/W2mvCfCCjBA |
 | kawaguchiko-card.webp | Kawaguchiko area (Oshino Hakkai) | Hong Ki Tang | https://unsplash.com/photos/kzT4ZhQorYc |
 | kamakura-card.webp | Kamakura (temple window; captioned by the photographer as Hase-dera) | Andrea Sun | https://unsplash.com/photos/Apozpg8oXUk |
 | hakone-card.webp | Hakone (Owakudani) | Yusheng Deng | https://unsplash.com/photos/5kUgEAITlT4 |
