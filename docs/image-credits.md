@@ -30,3 +30,23 @@ and compressed to WebP; the site does not load anything from Unsplash.
 | kamakura-card.webp | Kamakura (temple window; captioned by the photographer as Hase-dera) | Andrea Sun | https://unsplash.com/photos/Apozpg8oXUk |
 | hakone-card.webp | Hakone (Owakudani) | Yusheng Deng | https://unsplash.com/photos/5kUgEAITlT4 |
 
+
+# Japan guides photos
+
+Uploaded to Sanity as image assets on 9 December 2026 (the site serves them
+from cdn.sanity.io, like other Sanity images). No photo credit is shown on the
+site: FLYSAN's own photos need none, and the Unsplash License does not require
+attribution. Identifiable faces close to the camera were softly blurred.
+
+| Sanity file name | Used in | Source |
+|---|---|---|
+| guide-cherry-hero.jpg | Cherry blossom guide, main image (Meguro River, Tokyo) | Unsplash, Crystal Kay: https://unsplash.com/photos/7viWpO0fNss |
+| guide-cherry-hanami.jpg | Cherry blossom guide, hanami picnic (Fushimi-Momoyama, Kyoto) | Unsplash, Syadza Salsabyla: https://unsplash.com/photos/ruzn4gSomCM |
+| guide-jr-hero.jpg | JR Pass guide, main image (view from a shinkansen window) | FLYSAN's own photo |
+| guide-jr-platform.jpg | JR Pass guide, Tokyo Station shinkansen platform | FLYSAN's own photo |
+| guide-tokyo-hero.jpg | Where to stay in Tokyo, main image (West Shinjuku from a rooftop, faces blurred) | FLYSAN's own photo |
+| guide-tokyo-shinjuku.jpg | Where to stay in Tokyo, Kabukicho in the evening | FLYSAN's own photo |
+| guide-tokyo-ginza.jpg | Where to stay in Tokyo, Ginza 4-chome and the Wako building (faces blurred) | FLYSAN's own photo |
+
+`src/assets/images/guides-bg.webp` (background of the guides page, Shibuya
+Crossing at night) is FLYSAN's own photo.

@@ -164,8 +164,16 @@ const draftBody = (draft: DraftGuide): Guide['body'] =>
         ];
       case 'cta':
         return [{ _type: 'guideCta', _key: key, text: node.text }];
-      case 'photo':
-        return [{ _type: 'photoPlaceholder', _key: key, note: node.note }];
+      case 'img':
+        return [
+          {
+            _type: 'image',
+            _key: key,
+            asset: { _type: 'reference', _ref: node.asset },
+            alt: node.alt,
+            caption: node.caption,
+          },
+        ];
       default:
         return [];
     }
@@ -184,7 +192,14 @@ const fromDraft = (draft: DraftGuide): Guide => {
     featured: !!draft.featured,
     publishedAt: draft.publishedAt,
     updatedAt: draft.updatedAt,
-    image: draft.image,
+    image: {
+      src: forUrl({ asset: { _ref: draft.image.asset } })
+        .width(1600)
+        .auto('format')
+        .url(),
+      alt: draft.image.alt,
+      caption: draft.image.caption,
+    },
     summary: draft.summary,
     body,
     faq: draft.faq,

@@ -2,7 +2,7 @@ import React from 'react';
 // ! Archive countries for now
 import { GiJapan /*GiPalmTree, GiSriLanka */ } from 'react-icons/gi';
 import { GrInfo, GrPlan } from 'react-icons/gr';
-import { MdAttractions } from 'react-icons/md';
+import { MdAttractions, MdMenuBook } from 'react-icons/md';
 import { TbAccessibleFilled } from 'react-icons/tb';
 import { FaPhone } from 'react-icons/fa';
 import { Routes } from '@/routes';
@@ -106,6 +106,12 @@ export const navigationLinksConfig: NavigationLinkConfigType[] = [
     href: Routes.JAPAN_PLANING_TRIP,
     title: 'תכנון טיול בהתאמה אישית',
     icon: <GrPlan size={24} aria-hidden />,
+    isSideNavOnly: false,
+  },
+  {
+    href: buildRoutePath(Routes.COUNTRY, Routes.JAPAN, Routes.BLOG),
+    title: 'מדריכים ליפן',
+    icon: <MdMenuBook size={24} aria-hidden />,
     isSideNavOnly: false,
   },
   {

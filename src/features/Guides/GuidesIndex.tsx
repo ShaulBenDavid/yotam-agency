@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FaWhatsapp } from 'react-icons/fa';
-import JapanBImage from '@/assets/images/japanB.jpg';
+import GuidesBackground from '@/assets/images/guides-bg.webp';
 import { PageBackdrop } from '@/components/PageBackdrop';
 import { ButtonLink, ButtonLinkVariants } from '@/components/ButtonLink';
 import { Section } from '@/components/Section';
@@ -40,8 +40,8 @@ export const GuidesIndex = ({
     <div className="flex flex-col" id={`${countrySlug}-guides`} tabIndex={-1}>
       <section className="relative isolate w-full bg-primary-950 text-white">
         <PageBackdrop
-          desktop={JapanBImage}
-          mobile={JapanBImage}
+          desktop={GuidesBackground}
+          mobile={GuidesBackground}
           overlay="linear-gradient(rgba(7,25,82,0.72), rgba(7,25,82,0.72))"
         />
         <div
