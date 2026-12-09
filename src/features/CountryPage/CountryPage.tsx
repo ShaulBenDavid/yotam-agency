@@ -98,11 +98,26 @@ export const CountryPage = ({
             subtitle="בחרו יעד כדי לקרוא עליו ולראות אטרקציות מומלצות."
           />
           <ul className="grid grid-cols-2 gap-3 tb:grid-cols-3 tb:gap-6">
-            {destinations.map((destination, index) => (
-              <li key={destination.href}>
-                <DestinationCard {...destination} priority={index < 3} />
-              </li>
-            ))}
+            {destinations.map((destination, index) => {
+              // On phones (two columns) an odd last card spans the full row.
+              const isWideOnMobile =
+                destinations.length % 2 === 1 &&
+                index === destinations.length - 1;
+              return (
+                <li
+                  key={destination.href}
+                  className={isWideOnMobile ? 'max-tb:col-span-2' : undefined}
+                >
+                  <DestinationCard
+                    {...destination}
+                    priority={index < 3}
+                    className={
+                      isWideOnMobile ? 'max-tb:aspect-[16/10]' : undefined
+                    }
+                  />
+                </li>
+              );
+            })}
           </ul>
         </Section>
       )}

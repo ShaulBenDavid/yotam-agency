@@ -1,12 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { FaArrowLeft } from 'react-icons/fa';
+import { twMerge } from 'tailwind-merge';
 
 export interface DestinationCardProps {
   title: string;
   href: string;
   image: string;
   priority?: boolean;
+  className?: string;
 }
 
 export const DestinationCard = ({
@@ -14,10 +16,14 @@ export const DestinationCard = ({
   href,
   image,
   priority = false,
+  className,
 }: DestinationCardProps): JSX.Element => (
   <Link
     href={href}
-    className="group relative isolate flex aspect-[3/4] overflow-hidden rounded-card bg-primary-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lift tb:aspect-[4/3]"
+    className={twMerge(
+      'group relative isolate flex aspect-[3/4] overflow-hidden rounded-card bg-primary-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lift tb:aspect-[4/3]',
+      className
+    )}
   >
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
@@ -36,7 +42,7 @@ export const DestinationCard = ({
         <span className="text-[20px] font-extrabold leading-tight tb:text-[26px]">
           {title}
         </span>
-        <span className="mt-1 text-[13px] font-semibold text-white/80 tb:text-sm">
+        <span className="mt-1 text-sm font-semibold text-white/80 max-tb:hidden">
           לגלות את {title}
         </span>
       </span>
