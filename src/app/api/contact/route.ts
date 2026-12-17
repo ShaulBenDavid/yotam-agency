@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { contactData } from '@/constants';
+import { leadSourceLabel } from '@/utils/leadSource.utils';
 
 export async function POST(req: Request) {
   try {
@@ -13,6 +14,7 @@ export async function POST(req: Request) {
       travelWhen = '',
       tripLength = '',
       passengers = '',
+      source,
     } = await req.json();
 
     const allowedPassengers = [
@@ -50,7 +52,7 @@ export async function POST(req: Request) {
       from: `${name} <${email}>`,
       to: contactData.email, // Replace with your email
       subject: `Flysan Contact-us: ${purpose} - ${Date.now()}`,
-      text: `שם: ${name}\nאימייל: ${email} \n טלפון: ${tel} \nמטרה: ${purpose}\nמתי טסים: ${travelWhen || 'לא צוין'}\nכמה ימים: ${tripLength || 'לא צוין'}\nמספר נוסעים: ${passengers || 'לא צוין'}\nהודעה: ${message || '—'} `,
+      text: `שם: ${name}\nאימייל: ${email} \n טלפון: ${tel} \nמטרה: ${purpose}\nמתי טסים: ${travelWhen || 'לא צוין'}\nכמה ימים: ${tripLength || 'לא צוין'}\nמספר נוסעים: ${passengers || 'לא צוין'}\nהודעה: ${message || '—'}\nהגיע מ: ${leadSourceLabel(source)} `,
     };
 
     await transporter.sendMail(mailOptions);

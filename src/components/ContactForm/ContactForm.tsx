@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { reportConversion } from '@/utils';
+import { getLeadSource } from '@/utils/leadSource.utils';
 import {
   pillBaseClassName,
   pillVariantClassNames,
@@ -78,7 +79,7 @@ export const ContactForm = ({
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, source: getLeadSource() }),
       });
 
       const data = await res.json();

@@ -4,6 +4,7 @@ import React, { Suspense } from 'react';
 import { AppProgressBar as ProgressBar } from 'next-nprogress-bar';
 import { CookieConsent } from './CookieConsent';
 import { ContactClickTracking } from './ContactClickTracking';
+import { LeadSourceCapture } from './LeadSourceCapture';
 
 export const AppProviders = ({
   children,
@@ -14,6 +15,7 @@ export const AppProviders = ({
     {children}
     <CookieConsent />
     <ContactClickTracking />
+    <LeadSourceCapture />
     <Suspense fallback={null}>
       <ProgressBar
         height="4px"
