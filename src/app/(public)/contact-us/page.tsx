@@ -21,25 +21,28 @@ const ContactUS = (): JSX.Element => (
         objectPosition="30% 35%"
       />
     </div>
-    {/* Mobile: the full-quality photo behind the whole page, down to the footer. */}
+    {/* Mobile: the full-quality photo behind the whole page, down to the footer.
+        The photo is pinned to the screen height (sticky) so it is not over-zoomed on tall pages. */}
     <div aria-hidden className="absolute inset-0 -z-10 tb:hidden">
-      {/* Pre-optimized static file, same approach as PageBackdrop (no image optimization service). */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={BackgroundImage.src}
-        alt=""
-        fetchPriority="high"
-        decoding="async"
-        className="h-full w-full object-cover"
-        style={{ objectPosition: '35% 50%' }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(10,12,22,0.15) 0%, rgba(10,12,22,0.35) 30%, rgba(10,12,22,0.5) 100%)',
-        }}
-      />
+      <div className="sticky top-0 h-[100svh] w-full">
+        {/* Pre-optimized static file, same approach as PageBackdrop (no image optimization service). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={BackgroundImage.src}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: '25% 50%' }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(10,12,22,0.15) 0%, rgba(10,12,22,0.35) 30%, rgba(10,12,22,0.5) 100%)',
+          }}
+        />
+      </div>
     </div>
     <section className="w-full">
       <div className="ds-container flex flex-col items-center pb-10 pt-[190px] tb:pb-14 tb:pt-20">
