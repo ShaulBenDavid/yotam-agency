@@ -21,11 +21,8 @@ const ContactUS = (): JSX.Element => (
         objectPosition="30% 35%"
       />
     </div>
-    {/* Mobile: the full-quality photo as a top banner that fades into the page colour. */}
-    <div
-      aria-hidden
-      className="absolute inset-x-0 top-0 -z-10 h-[420px] tb:hidden"
-    >
+    {/* Mobile: the full-quality photo behind the whole page, down to the footer. */}
+    <div aria-hidden className="absolute inset-0 -z-10 tb:hidden">
       {/* Pre-optimized static file, same approach as PageBackdrop (no image optimization service). */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -34,13 +31,13 @@ const ContactUS = (): JSX.Element => (
         fetchPriority="high"
         decoding="async"
         className="h-full w-full object-cover"
-        style={{ objectPosition: '50% 45%' }}
+        style={{ objectPosition: '35% 50%' }}
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(7,25,82,0.1) 0%, rgba(7,25,82,0.35) 55%, rgba(7,25,82,1) 100%)',
+            'linear-gradient(180deg, rgba(10,12,22,0.15) 0%, rgba(10,12,22,0.35) 30%, rgba(10,12,22,0.5) 100%)',
         }}
       />
     </div>
