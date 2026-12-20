@@ -24,7 +24,7 @@ const ContactUS = (): JSX.Element => (
     {/* Mobile: the full-quality photo behind the whole page, down to the footer.
         The photo is pinned to the screen height (sticky) so it is not over-zoomed on tall pages. */}
     <div aria-hidden className="absolute inset-0 -z-10 tb:hidden">
-      <div className="sticky top-0 h-[100svh] w-full">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* Pre-optimized static file, same approach as PageBackdrop (no image optimization service). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -32,8 +32,8 @@ const ContactUS = (): JSX.Element => (
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover"
-          style={{ objectPosition: '25% 50%' }}
+          className="absolute left-0 top-[-25%] h-[125%] w-full object-cover"
+          style={{ objectPosition: '30% 50%' }}
         />
         <div
           className="absolute inset-0"
@@ -45,7 +45,7 @@ const ContactUS = (): JSX.Element => (
       </div>
     </div>
     <section className="w-full">
-      <div className="ds-container flex flex-col items-center pb-10 pt-[190px] tb:pb-14 tb:pt-20">
+      <div className="ds-container flex flex-col items-center pb-10 pt-[250px] tb:pb-14 tb:pt-20">
         <h1 className="ds-h1 text-center text-white" style={textShadow}>
           ליצירת קשר
         </h1>
