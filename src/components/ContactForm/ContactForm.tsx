@@ -15,9 +15,9 @@ const fieldClassName =
 const labelClassName = 'mb-1.5 block text-sm font-semibold text-ink-soft';
 
 export const travelWhenOptions = [
-  'עד 3 חודשים',
-  '3–6 חודשים',
-  'יותר מחצי שנה',
+  'עוד 3 חודשים ופחות',
+  'עוד 3–6 חודשים',
+  'עוד יותר מחצי שנה',
   'עוד לא יודעים',
 ];
 
